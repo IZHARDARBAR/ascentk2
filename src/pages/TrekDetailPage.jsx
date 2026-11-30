@@ -165,14 +165,14 @@ export default function TrekDetailPage() {
 
   if (!trek) {
     return (
-      <div className="min-h-screen bg-[#F6F5F0] pt-40 pb-24 px-6 text-center">
-        <h1 className="font-serif text-4xl font-semibold text-[#151A18]">Trek Not Found</h1>
-        <p className="mt-3 text-[#151A18]/70">
+      <div className="min-h-screen bg-[#FAF6EE] pt-40 pb-24 px-6 text-center">
+        <h1 className="font-serif text-4xl font-semibold text-[#131E18]">Trek Not Found</h1>
+        <p className="mt-3 text-[#131E18]/70">
           The requested expedition route could not be located.
         </p>
         <Link
           to="/treks"
-          className="mt-8 inline-flex items-center gap-2 bg-[#142C25] text-white px-6 py-3 rounded-full text-sm font-semibold"
+          className="mt-8 inline-flex items-center gap-2 bg-[#1B3B2B] text-white px-6 py-3 rounded-full text-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Treks</span>
@@ -280,20 +280,20 @@ export default function TrekDetailPage() {
   };
 
   return (
-    <div className="bg-[#F6F5F0] pb-24">
+    <div className="bg-[#FAF6EE] pb-24">
       {/* TREK HERO */}
-      <section className="relative min-h-[75vh] flex items-end bg-[#151A18] text-white pt-32 pb-14">
+      <section className="relative min-h-[75vh] flex items-end bg-[#131E18] text-white pt-32 pb-14">
         <img
           src={trek.heroImage || trek.cardImage}
           alt={trek.name}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#151A18] via-[#151A18]/55 to-[#151A18]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#131E18] via-[#131E18]/55 to-[#131E18]/40" />
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-10">
           <Link
             to="/treks"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#C5A46D] hover:text-white mb-6 transition"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D96846] hover:text-white mb-6 transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All Karakoram Treks</span>
@@ -310,31 +310,31 @@ export default function TrekDetailPage() {
 
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-6 border-t border-white/15">
                 <div>
-                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C5A46D]">
+                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D96846]">
                     <Clock className="w-3.5 h-3.5" /> Duration
                   </span>
                   <div className="text-sm font-semibold mt-1">{trek.durationLabel}</div>
                 </div>
                 <div>
-                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C5A46D]">
+                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D96846]">
                     <Shield className="w-3.5 h-3.5" /> Difficulty
                   </span>
                   <div className="text-sm font-semibold mt-1">{trek.difficulty}</div>
                 </div>
                 <div>
-                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C5A46D]">
+                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D96846]">
                     <Mountain className="w-3.5 h-3.5" /> Max Altitude
                   </span>
                   <div className="text-sm font-semibold mt-1">{trek.maxAltitude}</div>
                 </div>
                 <div>
-                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C5A46D]">
+                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D96846]">
                     <MapPin className="w-3.5 h-3.5" /> Location
                   </span>
                   <div className="text-sm font-semibold mt-1">{trek.location}</div>
                 </div>
                 <div>
-                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#C5A46D]">
+                  <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#D96846]">
                     <Calendar className="w-3.5 h-3.5" /> Best Season
                   </span>
                   <div className="text-sm font-semibold mt-1">{trek.bestSeason}</div>
@@ -342,10 +342,10 @@ export default function TrekDetailPage() {
               </div>
             </div>
 
-            <div className="bg-[#151A18]/85 backdrop-blur-md border border-white/15 rounded-xl p-6 lg:w-72 shrink-0 space-y-3">
+            <div className="bg-[#131E18]/85 backdrop-blur-md border border-white/15 rounded-xl p-6 lg:w-72 shrink-0 space-y-3">
               <div>
                 <span className="text-xs uppercase tracking-widest text-white/60">Starting Price</span>
-                <div className="font-serif text-4xl font-bold text-[#C5A46D] mt-1">
+                <div className="font-serif text-4xl font-bold text-[#D96846] mt-1">
                   {formatPrice(trek.startingPrice)}
                   <span className="text-sm font-sans font-normal text-white/60"> /person</span>
                 </div>
@@ -353,7 +353,7 @@ export default function TrekDetailPage() {
 
               <button
                 onClick={() => handleInquire()}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#C5A46D] hover:bg-[#d4b682] text-[#151A18] font-semibold py-3 rounded-full transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold py-3 rounded-full transition"
               >
                 <span>Inquire Now</span>
                 <ArrowRight className="w-4 h-4" />
@@ -368,9 +368,9 @@ export default function TrekDetailPage() {
                     gearCategories
                   )
                 }
-                className="w-full inline-flex items-center justify-center gap-2 border border-white/25 hover:border-[#C5A46D] text-white text-xs font-semibold py-2.5 rounded-full transition"
+                className="w-full inline-flex items-center justify-center gap-2 border border-white/25 hover:border-[#D96846] text-white text-xs font-semibold py-2.5 rounded-full transition"
               >
-                <FileText className="w-3.5 h-3.5 text-[#C5A46D]" />
+                <FileText className="w-3.5 h-3.5 text-[#D96846]" />
                 <span>Download PDF Brochure</span>
               </button>
             </div>
@@ -379,7 +379,7 @@ export default function TrekDetailPage() {
       </section>
 
       {/* STICKY SECTION NAVIGATION */}
-      <div className="sticky top-[58px] sm:top-[62px] z-30 bg-white/95 backdrop-blur-md border-b border-[#D8D5CA] shadow-sm">
+      <div className="sticky top-[58px] sm:top-[62px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E4DCCB] shadow-sm">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center gap-6 sm:gap-9 overflow-x-auto">
           {[
             { id: 'overview', label: 'Overview' },
@@ -395,8 +395,8 @@ export default function TrekDetailPage() {
               onClick={() => scrollToSection(tab.id)}
               className={`py-4 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-[#142C25] text-[#142C25]'
-                  : 'border-transparent text-[#151A18]/60 hover:text-[#151A18]'
+                  ? 'border-[#1B3B2B] text-[#1B3B2B]'
+                  : 'border-transparent text-[#131E18]/60 hover:text-[#131E18]'
               }`}
             >
               {tab.label}
@@ -411,31 +411,31 @@ export default function TrekDetailPage() {
         <section id="overview" className="space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
                 Route Overview
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18]">
                 Expedition Experience
               </h2>
               {overviewList.length > 0 ? (
                 overviewList.map((paragraph, i) => (
-                  <p key={i} className="text-base text-[#151A18]/80 leading-relaxed">
+                  <p key={i} className="text-base text-[#131E18]/80 leading-relaxed">
                     {paragraph}
                   </p>
                 ))
               ) : (
-                <p className="text-base text-[#151A18]/80 leading-relaxed">{trek.tagline}</p>
+                <p className="text-base text-[#131E18]/80 leading-relaxed">{trek.tagline}</p>
               )}
 
               {highlightsList.length > 0 && (
                 <div className="pt-4">
-                  <h3 className="font-serif text-xl font-semibold text-[#151A18] mb-4">
+                  <h3 className="font-serif text-xl font-semibold text-[#131E18] mb-4">
                     Key Highlights
                   </h3>
                   <ul className="space-y-3">
                     {highlightsList.map((hl, i) => (
-                      <li key={i} className="flex items-start gap-3 text-sm text-[#151A18]/80">
-                        <Check className="w-4 h-4 text-[#142C25] shrink-0 mt-1" />
+                      <li key={i} className="flex items-start gap-3 text-sm text-[#131E18]/80">
+                        <Check className="w-4 h-4 text-[#1B3B2B] shrink-0 mt-1" />
                         <span>{hl}</span>
                       </li>
                     ))}
@@ -460,7 +460,7 @@ export default function TrekDetailPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                    <span className="w-10 h-10 rounded-full bg-[#151A18]/80 text-white flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-full bg-[#131E18]/80 text-white flex items-center justify-center">
                       <ZoomIn className="w-4 h-4" />
                     </span>
                   </div>
@@ -469,9 +469,9 @@ export default function TrekDetailPage() {
             </div>
           </div>
 
-          <div className="bg-[#142C25] text-white rounded-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 border border-[#C5A46D]/30">
+          <div className="bg-[#1B3B2B] text-white rounded-xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 border border-[#D96846]/30">
             <div className="flex items-start gap-3.5">
-              <Activity className="w-6 h-6 text-[#C5A46D] shrink-0 mt-0.5" />
+              <Activity className="w-6 h-6 text-[#D96846] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-serif text-lg font-semibold">Twice-Daily SpO2 Checks</h4>
                 <p className="text-xs text-white/75 mt-1 leading-relaxed">
@@ -480,7 +480,7 @@ export default function TrekDetailPage() {
               </div>
             </div>
             <div className="flex items-start gap-3.5">
-              <ShieldCheck className="w-6 h-6 text-[#C5A46D] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-6 h-6 text-[#D96846] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-serif text-lg font-semibold">Gamow Bag &amp; Medical O2</h4>
                 <p className="text-xs text-white/75 mt-1 leading-relaxed">
@@ -489,7 +489,7 @@ export default function TrekDetailPage() {
               </div>
             </div>
             <div className="flex items-start gap-3.5">
-              <Compass className="w-6 h-6 text-[#C5A46D] shrink-0 mt-0.5" />
+              <Compass className="w-6 h-6 text-[#D96846] shrink-0 mt-0.5" />
               <div>
                 <h4 className="font-serif text-lg font-semibold">Satellite &amp; Heli Rescue</h4>
                 <p className="text-xs text-white/75 mt-1 leading-relaxed">
@@ -501,17 +501,17 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 2. FIXED GROUP DEPARTURES */}
-        <section id="departures" className="pt-6 border-t border-[#D8D5CA]">
+        <section id="departures" className="pt-6 border-t border-[#E4DCCB]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
                 Join a Small Group
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
                 Upcoming Group Departures
               </h2>
             </div>
-            <span className="text-xs font-medium text-[#142C25] bg-white border border-[#D8D5CA] px-4 py-2 rounded-full">
+            <span className="text-xs font-medium text-[#1B3B2B] bg-white border border-[#E4DCCB] px-4 py-2 rounded-full">
               Solo travelers welcome · No forced single supplement
             </span>
           </div>
@@ -520,32 +520,32 @@ export default function TrekDetailPage() {
             {departuresList.map((dep) => (
               <div
                 key={dep.id}
-                className="bg-white border border-[#D8D5CA] rounded-xl px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#142C25] transition"
+                className="bg-white border border-[#E4DCCB] rounded-xl px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-[#1B3B2B] transition"
               >
                 <div className="flex flex-wrap items-center gap-4 sm:gap-8">
                   <div className="flex items-center gap-2.5">
-                    <Calendar className="w-4 h-4 text-[#C5A46D]" />
-                    <span className="font-serif text-lg font-semibold text-[#151A18]">
+                    <Calendar className="w-4 h-4 text-[#D96846]" />
+                    <span className="font-serif text-lg font-semibold text-[#131E18]">
                       {dep.dates}
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-[#151A18]/65">{dep.window}</span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#142C25] bg-[#F6F5F0] px-3 py-1 rounded-full">
-                    <Users className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <span className="text-xs font-medium text-[#131E18]/65">{dep.window}</span>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B3B2B] bg-[#FAF6EE] px-3 py-1 rounded-full">
+                    <Users className="w-3.5 h-3.5 text-[#D96846]" />
                     {dep.spotsLeft} Spots Left
                   </span>
-                  <span className="px-2.5 py-1 rounded-sm bg-[#142C25] text-[#C5A46D] text-[11px] font-semibold uppercase tracking-wider">
+                  <span className="px-2.5 py-1 rounded-sm bg-[#1B3B2B] text-[#D96846] text-[11px] font-semibold uppercase tracking-wider">
                     {dep.status} Departure
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between md:justify-end gap-5">
-                  <span className="font-serif text-xl font-bold text-[#142C25]">
+                  <span className="font-serif text-xl font-bold text-[#1B3B2B]">
                     {formatPrice(trek.startingPrice)}
                   </span>
                   <button
                     onClick={() => handleInquire(`Departure: ${dep.dates}`)}
-                    className="px-5 py-2.5 rounded-full bg-[#142C25] hover:bg-[#151A18] text-white text-xs font-semibold transition"
+                    className="px-5 py-2.5 rounded-full bg-[#1B3B2B] hover:bg-[#131E18] text-white text-xs font-semibold transition"
                   >
                     Reserve Spot
                   </button>
@@ -556,12 +556,12 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 3. ROUTE MAP + ELEVATION PROFILE + ITINERARY */}
-        <section id="itinerary" className="space-y-10 pt-6 border-t border-[#D8D5CA]">
+        <section id="itinerary" className="space-y-10 pt-6 border-t border-[#E4DCCB]">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               Acclimatization &amp; Route
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
               Interactive Route Map &amp; Itinerary
             </h2>
           </div>
@@ -573,8 +573,8 @@ export default function TrekDetailPage() {
           />
 
           {chartData.length > 1 && (
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-6 shadow-sm">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#142C25] mb-6">
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-6 shadow-sm">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#1B3B2B] mb-6">
                 Altitude Gain Across Expedition (Meters)
               </h3>
               <div className="w-full h-64">
@@ -582,21 +582,21 @@ export default function TrekDetailPage() {
                   <AreaChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                     <defs>
                       <linearGradient id="goldElevation" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#C5A46D" stopOpacity={0.5} />
-                        <stop offset="95%" stopColor="#142C25" stopOpacity={0.05} />
+                        <stop offset="5%" stopColor="#D96846" stopOpacity={0.5} />
+                        <stop offset="95%" stopColor="#1B3B2B" stopOpacity={0.05} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#D8D5CA" />
-                    <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#151A18' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E4DCCB" />
+                    <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#131E18' }} />
                     <YAxis
-                      tick={{ fontSize: 12, fill: '#151A18' }}
+                      tick={{ fontSize: 12, fill: '#131E18' }}
                       unit="m"
                       domain={[0, 'dataMax + 500']}
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#151A18',
-                        borderColor: '#C5A46D',
+                        backgroundColor: '#131E18',
+                        borderColor: '#D96846',
                         borderRadius: '8px',
                         color: '#fff',
                         fontSize: '12px',
@@ -611,7 +611,7 @@ export default function TrekDetailPage() {
                     <Area
                       type="monotone"
                       dataKey="elevation"
-                      stroke="#142C25"
+                      stroke="#1B3B2B"
                       strokeWidth={2.5}
                       fillOpacity={1}
                       fill="url(#goldElevation)"
@@ -628,27 +628,27 @@ export default function TrekDetailPage() {
               return (
                 <div
                   key={`${dayItem.day}-${idx}`}
-                  className="bg-white border border-[#D8D5CA] rounded-lg overflow-hidden"
+                  className="bg-white border border-[#E4DCCB] rounded-lg overflow-hidden"
                 >
                   <button
                     onClick={() => setOpenDay(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#F6F5F0]/60 transition"
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FAF6EE]/60 transition"
                   >
                     <div className="flex flex-wrap items-center gap-3 sm:gap-5">
-                      <span className="px-3 py-1 rounded-sm bg-[#142C25] text-[#C5A46D] text-xs font-semibold uppercase tracking-wider">
+                      <span className="px-3 py-1 rounded-sm bg-[#1B3B2B] text-[#D96846] text-xs font-semibold uppercase tracking-wider">
                         Day {dayItem.day}
                       </span>
-                      <span className="font-serif text-lg sm:text-xl font-semibold text-[#151A18]">
+                      <span className="font-serif text-lg sm:text-xl font-semibold text-[#131E18]">
                         {dayItem.route}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0">
-                      <span className="hidden sm:inline text-xs font-medium text-[#151A18]/65">
+                      <span className="hidden sm:inline text-xs font-medium text-[#131E18]/65">
                         {dayItem.elevation}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#142C25] transition-transform duration-200 ${
+                        className={`w-5 h-5 text-[#1B3B2B] transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -664,11 +664,11 @@ export default function TrekDetailPage() {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 pt-2 border-t border-[#D8D5CA]/60 space-y-3">
-                          <p className="text-sm sm:text-base text-[#151A18]/80 leading-relaxed">
+                        <div className="px-6 pb-6 pt-2 border-t border-[#E4DCCB]/60 space-y-3">
+                          <p className="text-sm sm:text-base text-[#131E18]/80 leading-relaxed">
                             {dayItem.description}
                           </p>
-                          <div className="flex flex-wrap gap-6 pt-2 text-xs font-medium text-[#142C25]">
+                          <div className="flex flex-wrap gap-6 pt-2 text-xs font-medium text-[#1B3B2B]">
                             <span>Elevation: {dayItem.elevation}</span>
                             <span>Accommodation: {dayItem.accommodation}</span>
                           </div>
@@ -683,20 +683,20 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 4. GEAR & PACKING CHECKLIST */}
-        <section id="gear" className="pt-6 border-t border-[#D8D5CA] space-y-8">
+        <section id="gear" className="pt-6 border-t border-[#E4DCCB] space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
                 Saved Automatically in Your Browser
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
                 Gear &amp; Packing List
               </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#142C25] bg-white border border-[#D8D5CA] px-4 py-2.5 rounded-full">
-                <Backpack className="w-4 h-4 text-[#C5A46D]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#1B3B2B] bg-white border border-[#E4DCCB] px-4 py-2.5 rounded-full">
+                <Backpack className="w-4 h-4 text-[#D96846]" />
                 <span>
                   {packedCount} / {totalGearItems} Packed
                 </span>
@@ -704,7 +704,7 @@ export default function TrekDetailPage() {
               {packedCount > 0 && (
                 <button
                   onClick={() => setCheckedGear({})}
-                  className="text-xs font-semibold text-[#151A18]/70 hover:text-red-600 px-3 py-2"
+                  className="text-xs font-semibold text-[#131E18]/70 hover:text-red-600 px-3 py-2"
                 >
                   Clear List
                 </button>
@@ -718,9 +718,9 @@ export default function TrekDetailPage() {
                     gearCategories
                   )
                 }
-                className="inline-flex items-center gap-2 bg-[#142C25] hover:bg-[#151A18] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition"
+                className="inline-flex items-center gap-2 bg-[#1B3B2B] hover:bg-[#131E18] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition"
               >
-                <Download className="w-4 h-4 text-[#C5A46D]" />
+                <Download className="w-4 h-4 text-[#D96846]" />
                 <span>Download PDF Brochure</span>
               </button>
             </div>
@@ -730,9 +730,9 @@ export default function TrekDetailPage() {
             {gearCategories.map((group) => (
               <div
                 key={group.category}
-                className="bg-white border border-[#D8D5CA] rounded-xl p-6 space-y-4"
+                className="bg-white border border-[#E4DCCB] rounded-xl p-6 space-y-4"
               >
-                <h3 className="font-serif text-xl font-semibold text-[#142C25]">
+                <h3 className="font-serif text-xl font-semibold text-[#1B3B2B]">
                   {group.category}
                 </h3>
                 <ul className="space-y-3">
@@ -747,11 +747,11 @@ export default function TrekDetailPage() {
                             onChange={() =>
                               setCheckedGear((prev) => ({ ...prev, [item]: !prev[item] }))
                             }
-                            className="mt-1 w-4 h-4 accent-[#142C25] rounded"
+                            className="mt-1 w-4 h-4 accent-[#1B3B2B] rounded"
                           />
                           <span
                             className={
-                              checked ? 'line-through text-[#151A18]/45' : 'text-[#151A18]/85'
+                              checked ? 'line-through text-[#131E18]/45' : 'text-[#131E18]/85'
                             }
                           >
                             {item}
@@ -767,25 +767,25 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 5. INCLUSIONS & EXCLUSIONS */}
-        <section id="inclusions" className="pt-6 border-t border-[#D8D5CA]">
+        <section id="inclusions" className="pt-6 border-t border-[#E4DCCB]">
           <div className="mb-10">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               Transparent Logistics
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
               What&apos;s Included
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-8">
-              <h3 className="font-serif text-2xl font-semibold text-[#142C25] mb-6">
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-8">
+              <h3 className="font-serif text-2xl font-semibold text-[#1B3B2B] mb-6">
                 Included in Your Expedition
               </h3>
               <ul className="space-y-4">
                 {inclusionsList.map((inc, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-[#151A18]/85">
-                    <span className="w-5 h-5 rounded-full bg-[#142C25] text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#131E18]/85">
+                    <span className="w-5 h-5 rounded-full bg-[#1B3B2B] text-white flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3" />
                     </span>
                     <span>{inc}</span>
@@ -794,14 +794,14 @@ export default function TrekDetailPage() {
               </ul>
             </div>
 
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-8">
-              <h3 className="font-serif text-2xl font-semibold text-[#151A18] mb-6">
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-8">
+              <h3 className="font-serif text-2xl font-semibold text-[#131E18] mb-6">
                 Not Included
               </h3>
               <ul className="space-y-4">
                 {exclusionsList.map((exc, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm text-[#151A18]/75">
-                    <span className="w-5 h-5 rounded-full bg-[#D8D5CA] text-[#151A18] flex items-center justify-center shrink-0 mt-0.5">
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#131E18]/75">
+                    <span className="w-5 h-5 rounded-full bg-[#E4DCCB] text-[#131E18] flex items-center justify-center shrink-0 mt-0.5">
                       <X className="w-3 h-3" />
                     </span>
                     <span>{exc}</span>
@@ -813,20 +813,20 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 6. INTERACTIVE TRIP COST CALCULATOR + PRICING PACKAGES */}
-        <section id="pricing" className="pt-6 border-t border-[#D8D5CA] space-y-12">
+        <section id="pricing" className="pt-6 border-t border-[#E4DCCB] space-y-12">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               Departure Tiers &amp; Custom Quote
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
               Pricing &amp; Cost Estimator
             </h2>
           </div>
 
           {/* Interactive Cost Estimator */}
-          <div className="bg-[#142C25] text-white rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg">
+          <div className="bg-[#1B3B2B] text-white rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-lg">
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#C5A46D] font-semibold">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#D96846] font-semibold">
                 <Calculator className="w-4 h-4" />
                 <span>Interactive Trip Cost Calculator</span>
               </div>
@@ -847,7 +847,7 @@ export default function TrekDetailPage() {
                       onClick={() => setCalcGroupSize(opt.key)}
                       className={`px-4 py-2 rounded-full text-xs font-semibold transition ${
                         calcGroupSize === opt.key
-                          ? 'bg-[#C5A46D] text-[#151A18]'
+                          ? 'bg-[#D96846] text-[#131E18]'
                           : 'bg-white/10 text-white hover:bg-white/20'
                       }`}
                     >
@@ -867,7 +867,7 @@ export default function TrekDetailPage() {
                       type="checkbox"
                       checked={addSingleTent}
                       onChange={(e) => setAddSingleTent(e.target.checked)}
-                      className="accent-[#C5A46D]"
+                      className="accent-[#D96846]"
                     />
                     <span>Private Tent (+{formatPrice(250)})</span>
                   </label>
@@ -876,7 +876,7 @@ export default function TrekDetailPage() {
                       type="checkbox"
                       checked={addGearRental}
                       onChange={(e) => setAddGearRental(e.target.checked)}
-                      className="accent-[#C5A46D]"
+                      className="accent-[#D96846]"
                     />
                     <span>Full Gear Rental (+{formatPrice(160)})</span>
                   </label>
@@ -885,7 +885,7 @@ export default function TrekDetailPage() {
                       type="checkbox"
                       checked={addExtraPorter}
                       onChange={(e) => setAddExtraPorter(e.target.checked)}
-                      className="accent-[#C5A46D]"
+                      className="accent-[#D96846]"
                     />
                     <span>Extra 15kg Porter (+{formatPrice(220)})</span>
                   </label>
@@ -893,11 +893,11 @@ export default function TrekDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#151A18] rounded-xl p-6 border border-white/15 space-y-4">
+            <div className="lg:col-span-5 bg-[#131E18] rounded-xl p-6 border border-white/15 space-y-4">
               <span className="text-xs uppercase tracking-widest text-white/60">
                 Estimated Cost Per Person
               </span>
-              <div className="font-serif text-4xl sm:text-5xl font-bold text-[#C5A46D]">
+              <div className="font-serif text-4xl sm:text-5xl font-bold text-[#D96846]">
                 {formatPrice(calculatedPerPersonUsd)}
               </div>
               <p className="text-xs text-white/70 leading-relaxed">
@@ -906,7 +906,7 @@ export default function TrekDetailPage() {
               </p>
               <button
                 onClick={handleCustomQuoteBook}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#C5A46D] hover:bg-[#d4b682] text-[#151A18] font-semibold py-3 rounded-full text-sm transition"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold py-3 rounded-full text-sm transition"
               >
                 <span>Lock In This Custom Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -921,21 +921,21 @@ export default function TrekDetailPage() {
                 key={pkg.tier}
                 className={`rounded-xl p-8 flex flex-col justify-between border ${
                   pkg.popular
-                    ? 'bg-[#142C25] text-white border-[#142C25] shadow-xl'
-                    : 'bg-white text-[#151A18] border-[#D8D5CA]'
+                    ? 'bg-[#1B3B2B] text-white border-[#1B3B2B] shadow-xl'
+                    : 'bg-white text-[#131E18] border-[#E4DCCB]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span
                       className={`text-xs font-semibold uppercase tracking-widest ${
-                        pkg.popular ? 'text-[#C5A46D]' : 'text-[#142C25]'
+                        pkg.popular ? 'text-[#D96846]' : 'text-[#1B3B2B]'
                       }`}
                     >
                       {pkg.tier}
                     </span>
                     {pkg.popular && (
-                      <span className="text-[10px] uppercase tracking-widest bg-[#C5A46D] text-[#151A18] font-bold px-2.5 py-1 rounded-sm">
+                      <span className="text-[10px] uppercase tracking-widest bg-[#D96846] text-[#131E18] font-bold px-2.5 py-1 rounded-sm">
                         Most Popular
                       </span>
                     )}
@@ -945,11 +945,11 @@ export default function TrekDetailPage() {
                     <span className="font-serif text-4xl font-bold">
                       {formatPrice(pkg.price)}
                     </span>
-                    <span className={`text-sm ${pkg.popular ? 'text-white/70' : 'text-[#151A18]/60'}`}>
+                    <span className={`text-sm ${pkg.popular ? 'text-white/70' : 'text-[#131E18]/60'}`}>
                       /person
                     </span>
                   </div>
-                  <p className={`mt-1 text-sm font-medium ${pkg.popular ? 'text-[#C5A46D]' : 'text-[#142C25]'}`}>
+                  <p className={`mt-1 text-sm font-medium ${pkg.popular ? 'text-[#D96846]' : 'text-[#1B3B2B]'}`}>
                     {pkg.group}
                   </p>
 
@@ -958,10 +958,10 @@ export default function TrekDetailPage() {
                       <li key={i} className="flex items-start gap-2.5">
                         <Check
                           className={`w-4 h-4 shrink-0 mt-0.5 ${
-                            pkg.popular ? 'text-[#C5A46D]' : 'text-[#142C25]'
+                            pkg.popular ? 'text-[#D96846]' : 'text-[#1B3B2B]'
                           }`}
                         />
-                        <span className={pkg.popular ? 'text-white/85' : 'text-[#151A18]/80'}>
+                        <span className={pkg.popular ? 'text-white/85' : 'text-[#131E18]/80'}>
                           {feat}
                         </span>
                       </li>
@@ -973,8 +973,8 @@ export default function TrekDetailPage() {
                   onClick={() => handleInquire(pkg.tier)}
                   className={`mt-8 w-full py-3 rounded-full font-semibold text-sm transition ${
                     pkg.popular
-                      ? 'bg-[#C5A46D] text-[#151A18] hover:bg-[#d4b682]'
-                      : 'bg-[#142C25] text-white hover:bg-[#151A18]'
+                      ? 'bg-[#D96846] text-[#131E18] hover:bg-[#E57D5D]'
+                      : 'bg-[#1B3B2B] text-white hover:bg-[#131E18]'
                   }`}
                 >
                   Inquire
@@ -985,25 +985,25 @@ export default function TrekDetailPage() {
         </section>
 
         {/* 7. SEARCHABLE FAQ ACCORDION */}
-        <section id="faq" className="pt-6 border-t border-[#D8D5CA]">
+        <section id="faq" className="pt-6 border-t border-[#E4DCCB]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
                 Preparation &amp; Policies
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-2">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-2">
                 Frequently Asked Questions
               </h2>
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-[#151A18]/50 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#131E18]/50 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={faqSearch}
                 onChange={(e) => setFaqSearch(e.target.value)}
                 placeholder="Search permits, gear, season..."
-                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#D8D5CA] rounded-full text-sm focus:outline-none focus:border-[#142C25]"
+                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#E4DCCB] rounded-full text-sm focus:outline-none focus:border-[#1B3B2B]"
               />
             </div>
           </div>
@@ -1014,17 +1014,17 @@ export default function TrekDetailPage() {
               return (
                 <div
                   key={faq.q}
-                  className="bg-white border border-[#D8D5CA] rounded-lg overflow-hidden"
+                  className="bg-white border border-[#E4DCCB] rounded-lg overflow-hidden"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#F6F5F0]/60 transition"
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FAF6EE]/60 transition"
                   >
-                    <span className="font-serif text-lg font-semibold text-[#151A18]">
+                    <span className="font-serif text-lg font-semibold text-[#131E18]">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#142C25] shrink-0 transition-transform duration-200 ${
+                      className={`w-5 h-5 text-[#1B3B2B] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -1039,7 +1039,7 @@ export default function TrekDetailPage() {
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#151A18]/75 leading-relaxed">
+                        <div className="px-6 pb-6 pt-1 text-sm sm:text-base text-[#131E18]/75 leading-relaxed">
                           {faq.a}
                         </div>
                       </motion.div>
@@ -1049,7 +1049,7 @@ export default function TrekDetailPage() {
               );
             })}
             {filteredFaqs.length === 0 && (
-              <p className="text-sm text-[#151A18]/65">No matching FAQ found for &ldquo;{faqSearch}&rdquo;.</p>
+              <p className="text-sm text-[#131E18]/65">No matching FAQ found for &ldquo;{faqSearch}&rdquo;.</p>
             )}
           </div>
         </section>
@@ -1063,7 +1063,7 @@ export default function TrekDetailPage() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed bottom-0 left-0 right-0 z-40 bg-[#151A18]/95 backdrop-blur-md border-t border-white/15 text-white py-3.5 px-5 sm:px-10 shadow-2xl"
+            className="fixed bottom-0 left-0 right-0 z-40 bg-[#131E18]/95 backdrop-blur-md border-t border-white/15 text-white py-3.5 px-5 sm:px-10 shadow-2xl"
           >
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
               <div>
@@ -1071,7 +1071,7 @@ export default function TrekDetailPage() {
                   {trek.name}
                 </span>
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-xl sm:text-2xl font-bold text-[#C5A46D]">
+                  <span className="font-serif text-xl sm:text-2xl font-bold text-[#D96846]">
                     From {formatPrice(trek.startingPrice)}
                   </span>
                   <span className="text-xs text-white/70">· {trek.durationLabel}</span>
@@ -1080,7 +1080,7 @@ export default function TrekDetailPage() {
 
               <button
                 onClick={() => handleInquire()}
-                className="inline-flex items-center gap-2.5 bg-[#C5A46D] hover:bg-[#d4b682] text-[#151A18] font-semibold text-sm px-6 py-2.5 rounded-full transition"
+                className="inline-flex items-center gap-2.5 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold text-sm px-6 py-2.5 rounded-full transition"
               >
                 <span>Inquire Now</span>
                 <ArrowRight className="w-4 h-4" />

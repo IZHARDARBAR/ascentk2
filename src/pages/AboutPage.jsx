@@ -17,23 +17,23 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="bg-[#F6F5F0]">
+    <div className="bg-[#FAF6EE]">
       {/* Hero */}
-      <section className="relative pt-40 pb-28 lg:pt-48 lg:pb-36 bg-[#151A18] text-white overflow-hidden">
+      <section className="relative pt-40 pb-28 lg:pt-48 lg:pb-36 bg-[#131E18] text-white overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1800&q=85"
           alt="Karakoram ridge at sunrise"
           className="absolute inset-0 w-full h-full object-cover opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#151A18] via-[#151A18]/60 to-[#151A18]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#131E18] via-[#131E18]/60 to-[#131E18]/50" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#C5A46D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D96846]">
             Our Heritage · Gilgit-Baltistan
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl font-semibold mt-4 leading-tight">
             Born in the Mountains. <br />
-            <span className="text-[#C5A46D]">Driven by Adventure.</span>
+            <span className="text-[#D96846]">Driven by Adventure.</span>
           </h1>
         </div>
       </section>
@@ -48,21 +48,21 @@ export default function AboutPage() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 space-y-6"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               Our Story
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] leading-snug">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] leading-snug">
               Making the Karakoram accessible with uncompromising mountain safety.
             </h2>
-            <p className="text-base text-[#151A18]/80 leading-relaxed">
+            <p className="text-base text-[#131E18]/80 leading-relaxed">
               Founded in 2010 in Gilgit, AscentK2 Treks was born from a simple belief: the
               Karakoram should be accessible to every adventurer, not just elite mountaineers.
             </p>
-            <p className="text-base text-[#151A18]/80 leading-relaxed">
+            <p className="text-base text-[#131E18]/80 leading-relaxed">
               Over 15 years, we&apos;ve guided more than 2,000 trekkers and climbers from 40+
               countries across the planet&apos;s highest non-polar glacier systems.
             </p>
-            <p className="text-base text-[#151A18]/80 leading-relaxed">
+            <p className="text-base text-[#131E18]/80 leading-relaxed">
               Our experience spans the Baltoro Glacier, K2 Base Camp, and the hidden valleys of
               Shimshal—combining native Balti and Wakhi mountain wisdom with IFMGA international
               alpine standards.
@@ -85,10 +85,10 @@ export default function AboutPage() {
       </section>
 
       {/* By The Numbers */}
-      <section className="bg-[#142C25] text-white py-16 lg:py-20">
+      <section className="bg-[#1B3B2B] text-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               By The Numbers
             </span>
           </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className="p-6 border border-white/10 rounded-lg bg-white/5"
               >
-                <div className="font-serif text-4xl sm:text-5xl font-bold text-[#C5A46D]">
+                <div className="font-serif text-4xl sm:text-5xl font-bold text-[#D96846]">
                   {stat.value}
                 </div>
                 <div className="mt-2 text-xs sm:text-sm uppercase tracking-widest text-white/80">
@@ -117,10 +117,10 @@ export default function AboutPage() {
       {/* Meet The Team */}
       <section className="py-20 lg:py-28 max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl mb-14">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
             Leadership
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#151A18] mt-3">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18] mt-3">
             Meet the Team
           </h2>
         </div>
@@ -133,9 +133,9 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="bg-white border border-[#D8D5CA] rounded-lg overflow-hidden shadow-sm"
+              className="bg-white border border-[#E4DCCB] rounded-lg overflow-hidden shadow-sm"
             >
-              <div className="aspect-[4/4] overflow-hidden bg-[#151A18]">
+              <div className="aspect-[4/4] overflow-hidden bg-[#131E18]">
                 <img
                   src={member.image}
                   alt={member.name}
@@ -143,14 +143,14 @@ export default function AboutPage() {
                 />
               </div>
               <div className="p-6">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#C5A46D]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#D96846]">
                   {member.credentials}
                 </span>
-                <h3 className="font-serif text-2xl font-semibold text-[#151A18] mt-1">
+                <h3 className="font-serif text-2xl font-semibold text-[#131E18] mt-1">
                   {member.name}
                 </h3>
-                <p className="text-sm font-medium text-[#142C25] mb-3">{member.role}</p>
-                <p className="text-sm text-[#151A18]/75 leading-relaxed">{member.bio}</p>
+                <p className="text-sm font-medium text-[#1B3B2B] mb-3">{member.role}</p>
+                <p className="text-sm text-[#131E18]/75 leading-relaxed">{member.bio}</p>
               </div>
             </motion.div>
           ))}
@@ -158,20 +158,20 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-[#D8D5CA]/40 border-t border-[#D8D5CA] text-center px-6">
-        <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#151A18]">
+      <section className="py-20 bg-[#E4DCCB]/40 border-t border-[#E4DCCB] text-center px-6">
+        <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18]">
           Let&apos;s Plan Your Adventure
         </h2>
-        <p className="mt-3 text-[#151A18]/70 max-w-lg mx-auto">
+        <p className="mt-3 text-[#131E18]/70 max-w-lg mx-auto">
           Speak directly with Ahmed, Bilal, or Sana to tailor your Karakoram expedition.
         </p>
         <div className="mt-8">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 bg-[#142C25] hover:bg-[#151A18] text-white font-semibold px-8 py-3.5 rounded-full transition"
+            className="inline-flex items-center gap-3 bg-[#1B3B2B] hover:bg-[#131E18] text-white font-semibold px-8 py-3.5 rounded-full transition"
           >
             <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4 text-[#C5A46D]" />
+            <ArrowRight className="w-4 h-4 text-[#D96846]" />
           </Link>
         </div>
       </section>

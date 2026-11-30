@@ -1,15 +1,30 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X, Globe, Check, Languages } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTreks, CURRENCY_RATES } from '../context/TreksContext';
+
+const LANGUAGES = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'es', label: 'Español', short: 'ES' },
+  { code: 'zh-CN', label: '中文', short: '中文' },
+];
+
+function getInitialLanguage() {
+  const match = document.cookie.match(/googtrans=\/en\/([^;]+)/);
+  return match && match[1] ? match[1] : 'en';
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [treksDropdown, setTreksDropdown] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [currentLang, setCurrentLang] = useState(getInitialLanguage);
+
   const currencyRef = useRef(null);
+  const langRef = useRef(null);
 
   const { currency, setCurrency } = useTreks();
   const location = useLocation();
@@ -32,6 +47,9 @@ export default function Navbar() {
       if (currencyRef.current && !currencyRef.current.contains(e.target)) {
         setCurrencyOpen(false);
       }
+      if (langRef.current && !langRef.current.contains(e.target)) {
+        setLangOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -41,7 +59,21 @@ export default function Navbar() {
     setMobileOpen(false);
     setTreksDropdown(false);
     setCurrencyOpen(false);
+    setLangOpen(false);
   }, [location.pathname]);
+
+  const handleLanguageChange = (langCode) => {
+    setLangOpen(false);
+    setCurrentLang(langCode);
+    if (langCode === 'en') {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname};`;
+    } else {
+      document.cookie = `googtrans=/en/${langCode}; path=/;`;
+      document.cookie = `googtrans=/en/${langCode}; path=/; domain=${window.location.hostname};`;
+    }
+    window.location.reload();
+  };
 
   const handleExpeditionsClick = (e) => {
     e.preventDefault();
@@ -59,20 +91,22 @@ export default function Navbar() {
       isActive ? 'text-white' : 'text-white/80 hover:text-white'
     }`;
 
+  const activeLangObj = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
+
   return (
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled || !isHeroDarkPage
-            ? 'bg-[#151A18]/95 backdrop-blur-md border-b border-white/10 shadow-lg py-3'
+            ? 'bg-[#131E18]/95 backdrop-blur-md border-b border-white/10 shadow-lg py-3'
             : 'bg-transparent py-0'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 xl:px-12 flex items-center justify-between gap-4">
-          {/* Left: Brand Logo */}
+          {/* Left: Brand Logo (Protected from translation) */}
           <Link
             to="/"
-            className={`flex items-center gap-2.5 shrink-0 group ${
+            className={`notranslate flex items-center gap-2.5 shrink-0 group ${
               scrolled || !isHeroDarkPage ? '' : 'py-5'
             }`}
           >
@@ -82,7 +116,7 @@ export default function Navbar() {
               viewBox="0 0 38 28"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="text-white group-hover:text-[#C5A46D] transition-colors duration-300"
+              className="text-white group-hover:text-[#D96846] transition-colors duration-300"
             >
               <path
                 d="M2 25L13.5 5L20.5 16.5L25.5 9L36 25H2Z"
@@ -92,14 +126,14 @@ export default function Navbar() {
               />
               <path
                 d="M10.5 16.5L14 14L17 17.5"
-                stroke="#C5A46D"
+                stroke="#D96846"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
             <span className="text-white font-semibold text-base xl:text-lg tracking-tight leading-none whitespace-nowrap">
-              AscentK2 <span className="text-[#C5A46D]">Treks</span>
+              AscentK2 <span className="text-[#D96846]">Treks</span>
             </span>
           </Link>
 
@@ -108,7 +142,7 @@ export default function Navbar() {
             className={`hidden lg:flex items-center transition-all duration-300 ${
               scrolled || !isHeroDarkPage
                 ? 'gap-4 xl:gap-7 py-1'
-                : 'bg-[#151A18]/55 backdrop-blur-md border-b border-x border-white/15 px-7 xl:px-10 pt-4 pb-4 rounded-b-[28px] shadow-xl gap-4 xl:gap-6'
+                : 'bg-[#131E18]/55 backdrop-blur-md border-b border-x border-white/15 px-7 xl:px-10 pt-4 pb-4 rounded-b-[28px] shadow-xl gap-4 xl:gap-6'
             }`}
           >
             <NavLink to="/" end className={navLinkClass}>
@@ -116,7 +150,7 @@ export default function Navbar() {
                 <span className="relative">
                   Home
                   {isActive && (
-                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D96846] rounded-full" />
                   )}
                 </span>
               )}
@@ -140,7 +174,7 @@ export default function Navbar() {
                     <span className="relative">
                       Treks
                       {isActive && (
-                        <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                        <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D96846] rounded-full" />
                       )}
                     </span>
                     <ChevronDown className="w-3.5 h-3.5 opacity-80" />
@@ -157,29 +191,29 @@ export default function Navbar() {
                     transition={{ duration: 0.18 }}
                     className="absolute left-0 top-full pt-3 w-60"
                   >
-                    <div className="bg-[#151A18]/95 backdrop-blur-lg border border-white/15 rounded-xl p-2 shadow-2xl">
+                    <div className="bg-[#131E18]/95 backdrop-blur-lg border border-white/15 rounded-xl p-2 shadow-2xl">
                       <Link
                         to="/treks/k2-base-camp"
-                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#C5A46D] hover:bg-white/5 rounded-lg transition"
+                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#D96846] hover:bg-white/5 rounded-lg transition"
                       >
                         K2 Base Camp Trek · 19 Days
                       </Link>
                       <Link
                         to="/treks/shimshal-pass"
-                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#C5A46D] hover:bg-white/5 rounded-lg transition"
+                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#D96846] hover:bg-white/5 rounded-lg transition"
                       >
                         Shimshal Pass · 19 Days
                       </Link>
                       <Link
                         to="/treks/karakoram-grand-traverse"
-                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#C5A46D] hover:bg-white/5 rounded-lg transition"
+                        className="block px-3.5 py-2.5 text-xs font-medium text-white/85 hover:text-[#D96846] hover:bg-white/5 rounded-lg transition"
                       >
                         Karakoram Grand Traverse · 24 Days
                       </Link>
                       <div className="my-1 border-t border-white/10" />
                       <Link
                         to="/treks"
-                        className="block px-3.5 py-2 text-xs font-semibold text-[#C5A46D] hover:bg-white/5 rounded-lg transition"
+                        className="block px-3.5 py-2 text-xs font-semibold text-[#D96846] hover:bg-white/5 rounded-lg transition"
                       >
                         View All Treks →
                       </Link>
@@ -203,7 +237,7 @@ export default function Navbar() {
                 <span className="relative">
                   Journal
                   {isActive && (
-                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D96846] rounded-full" />
                   )}
                 </span>
               )}
@@ -214,7 +248,7 @@ export default function Navbar() {
                 <span className="relative">
                   About Us
                   {isActive && (
-                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D96846] rounded-full" />
                   )}
                 </span>
               )}
@@ -225,23 +259,71 @@ export default function Navbar() {
                 <span className="relative">
                   Contact
                   {isActive && (
-                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#C5A46D] rounded-full" />
+                    <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-[#D96846] rounded-full" />
                   )}
                 </span>
               )}
             </NavLink>
           </nav>
 
-          {/* Right: Custom Currency Pill + Plan Your Trek CTA */}
-          <div className={`flex items-center gap-2.5 shrink-0 ${scrolled || !isHeroDarkPage ? '' : 'py-4'}`}>
-            {/* Custom Sleek Currency Switcher */}
-            <div ref={currencyRef} className="relative hidden sm:block">
+          {/* Right: Language + Currency + Plan Your Trek CTA */}
+          <div className={`flex items-center gap-2 shrink-0 ${scrolled || !isHeroDarkPage ? '' : 'py-4'}`}>
+            {/* Language Switcher (EN / ES / 中文) */}
+            <div ref={langRef} className="relative hidden sm:block notranslate">
+              <button
+                type="button"
+                onClick={() => setLangOpen((o) => !o)}
+                className="inline-flex items-center gap-1.5 bg-[#131E18]/75 hover:bg-[#131E18] backdrop-blur-md border border-white/20 hover:border-[#D96846]/60 rounded-full px-3 py-2 text-white text-xs font-semibold transition"
+              >
+                <Languages className="w-3.5 h-3.5 text-[#D96846]" />
+                <span>{activeLangObj.short}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-white/70 transition-transform ${
+                    langOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence>
+                {langOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.16 }}
+                    className="absolute right-0 mt-2 w-36 bg-[#131E18]/95 backdrop-blur-xl border border-white/15 rounded-xl p-1.5 shadow-2xl z-50"
+                  >
+                    {LANGUAGES.map((lang) => {
+                      const active = currentLang === lang.code;
+                      return (
+                        <button
+                          key={lang.code}
+                          type="button"
+                          onClick={() => handleLanguageChange(lang.code)}
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition ${
+                            active
+                              ? 'bg-[#1B3B2B] text-[#D96846]'
+                              : 'text-white/85 hover:bg-white/10 hover:text-white'
+                          }`}
+                        >
+                          <span>{lang.label}</span>
+                          {active && <Check className="w-3.5 h-3.5 text-[#D96846]" />}
+                        </button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Currency Switcher */}
+            <div ref={currencyRef} className="relative hidden sm:block notranslate">
               <button
                 type="button"
                 onClick={() => setCurrencyOpen((o) => !o)}
-                className="inline-flex items-center gap-1.5 bg-[#151A18]/75 hover:bg-[#151A18] backdrop-blur-md border border-white/20 hover:border-[#C5A46D]/60 rounded-full px-3.5 py-2 text-white text-xs font-semibold transition"
+                className="inline-flex items-center gap-1.5 bg-[#131E18]/75 hover:bg-[#131E18] backdrop-blur-md border border-white/20 hover:border-[#D96846]/60 rounded-full px-3 py-2 text-white text-xs font-semibold transition"
               >
-                <Globe className="w-3.5 h-3.5 text-[#C5A46D]" />
+                <Globe className="w-3.5 h-3.5 text-[#D96846]" />
                 <span>{currency}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-white/70 transition-transform ${
@@ -257,7 +339,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute right-0 mt-2 w-36 bg-[#151A18]/95 backdrop-blur-xl border border-white/15 rounded-xl p-1.5 shadow-2xl z-50"
+                    className="absolute right-0 mt-2 w-36 bg-[#131E18]/95 backdrop-blur-xl border border-white/15 rounded-xl p-1.5 shadow-2xl z-50"
                   >
                     {Object.entries(CURRENCY_RATES).map(([code, info]) => {
                       const active = currency === code;
@@ -271,14 +353,14 @@ export default function Navbar() {
                           }}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition ${
                             active
-                              ? 'bg-[#142C25] text-[#C5A46D]'
+                              ? 'bg-[#1B3B2B] text-[#D96846]'
                               : 'text-white/85 hover:bg-white/10 hover:text-white'
                           }`}
                         >
                           <span>
                             {code} ({info.symbol.trim()})
                           </span>
-                          {active && <Check className="w-3.5 h-3.5 text-[#C5A46D]" />}
+                          {active && <Check className="w-3.5 h-3.5 text-[#D96846]" />}
                         </button>
                       );
                     })}
@@ -289,10 +371,10 @@ export default function Navbar() {
 
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center gap-2.5 bg-[#C5A46D] hover:bg-[#d4b682] text-[#151A18] font-semibold text-xs xl:text-sm pl-4 xl:pl-5 pr-1.5 py-1.5 rounded-full transition-all duration-300 shadow-lg group whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2.5 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold text-xs xl:text-sm pl-4 xl:pl-5 pr-1.5 py-1.5 rounded-full transition-all duration-300 shadow-lg group whitespace-nowrap"
             >
               <span>Plan Your Trek</span>
-              <span className="w-7 h-7 xl:w-8 xl:h-8 rounded-full bg-[#151A18] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <span className="w-7 h-7 xl:w-8 xl:h-8 rounded-full bg-[#131E18] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight className="w-3.5 h-3.5 xl:w-4 xl:h-4" />
               </span>
             </Link>
@@ -300,7 +382,7 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-2.5 rounded-full bg-[#151A18]/70 border border-white/15 text-white hover:border-[#C5A46D] transition"
+              className="lg:hidden p-2.5 rounded-full bg-[#131E18]/70 border border-white/15 text-white hover:border-[#D96846] transition"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -324,12 +406,12 @@ export default function Navbar() {
               exit={{ x: '100%' }}
               transition={{ type: 'tween', duration: 0.28 }}
               onClick={(e) => e.stopPropagation()}
-              className="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-[#142C25] text-white p-6 flex flex-col justify-between border-l border-white/10"
+              className="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-[#1B3B2B] text-white p-6 flex flex-col justify-between border-l border-white/10 overflow-y-auto"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                  <span className="font-serif text-xl font-semibold">
-                    AscentK2 <span className="text-[#C5A46D]">Treks</span>
+                  <span className="notranslate font-serif text-xl font-semibold">
+                    AscentK2 <span className="text-[#D96846]">Treks</span>
                   </span>
                   <button
                     onClick={() => setMobileOpen(false)}
@@ -341,31 +423,52 @@ export default function Navbar() {
                 </div>
 
                 <div className="mt-6 flex flex-col gap-3">
-                  <Link to="/" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]">
+                  <Link to="/" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]">
                     Home
                   </Link>
-                  <Link to="/treks" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]">
+                  <Link to="/treks" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]">
                     All Treks
                   </Link>
                   <a
                     href="/#expeditions"
                     onClick={handleExpeditionsClick}
-                    className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]"
+                    className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]"
                   >
                     Expeditions
                   </a>
-                  <Link to="/journal" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]">
+                  <Link to="/journal" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]">
                     Journal &amp; Guides
                   </Link>
-                  <Link to="/about" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]">
+                  <Link to="/about" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]">
                     About Us
                   </Link>
-                  <Link to="/contact" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#C5A46D]">
+                  <Link to="/contact" className="text-lg font-medium py-2 border-b border-white/10 hover:text-[#D96846]">
                     Contact
                   </Link>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg">
+                {/* Mobile Language Switcher */}
+                <div className="mt-5 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
+                  <span className="text-xs uppercase tracking-wider text-white/75">Language</span>
+                  <div className="flex gap-1.5">
+                    {LANGUAGES.map((lang) => (
+                      <button
+                        key={lang.code}
+                        onClick={() => handleLanguageChange(lang.code)}
+                        className={`px-2.5 py-1 rounded text-xs font-semibold ${
+                          currentLang === lang.code
+                            ? 'bg-[#D96846] text-[#131E18]'
+                            : 'text-white/75 hover:text-white'
+                        }`}
+                      >
+                        {lang.short}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Mobile Currency Switcher */}
+                <div className="mt-3 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
                   <span className="text-xs uppercase tracking-wider text-white/75">Currency</span>
                   <div className="flex gap-1.5">
                     {Object.keys(CURRENCY_RATES).map((code) => (
@@ -374,7 +477,7 @@ export default function Navbar() {
                         onClick={() => setCurrency(code)}
                         className={`px-2 py-1 rounded text-xs font-semibold ${
                           currency === code
-                            ? 'bg-[#C5A46D] text-[#151A18]'
+                            ? 'bg-[#D96846] text-[#131E18]'
                             : 'text-white/75 hover:text-white'
                         }`}
                       >
@@ -385,13 +488,13 @@ export default function Navbar() {
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-white/10">
+              <div className="pt-6 border-t border-white/10 mt-6">
                 <Link
                   to="/contact"
-                  className="w-full inline-flex items-center justify-between bg-[#C5A46D] text-[#151A18] font-semibold px-5 py-3 rounded-full"
+                  className="w-full inline-flex items-center justify-between bg-[#D96846] text-[#131E18] font-semibold px-5 py-3 rounded-full"
                 >
                   <span>Plan Your Trek</span>
-                  <span className="w-8 h-8 rounded-full bg-[#151A18] text-white flex items-center justify-center">
+                  <span className="w-8 h-8 rounded-full bg-[#131E18] text-white flex items-center justify-center">
                     <ArrowRight className="w-4 h-4" />
                   </span>
                 </Link>

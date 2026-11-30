@@ -66,7 +66,7 @@ export default function MobileCardSlider({ items = [], renderItem, darkTheme = f
             type="button"
             onClick={handlePrev}
             aria-label="Previous card"
-            className="absolute left-1.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white text-[#151A18] border border-[#D8D5CA] shadow-xl flex items-center justify-center hover:bg-[#C5A46D] transition active:scale-95"
+            className="absolute left-1.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white text-[#131E18] border border-[#E4DCCB] shadow-xl flex items-center justify-center hover:bg-[#D96846] transition active:scale-95"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -78,7 +78,7 @@ export default function MobileCardSlider({ items = [], renderItem, darkTheme = f
             type="button"
             onClick={handleNext}
             aria-label="Next card"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white text-[#151A18] border border-[#D8D5CA] shadow-xl flex items-center justify-center hover:bg-[#C5A46D] transition active:scale-95"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white text-[#131E18] border border-[#E4DCCB] shadow-xl flex items-center justify-center hover:bg-[#D96846] transition active:scale-95"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -96,10 +96,10 @@ export default function MobileCardSlider({ items = [], renderItem, darkTheme = f
               onClick={() => setActiveIndex(idx)}
               className={`h-2 rounded-full transition-all ${
                 idx === activeIndex
-                  ? 'w-6 bg-[#C5A46D]'
+                  ? 'w-6 bg-[#D96846]'
                   : darkTheme
                   ? 'w-2 bg-white/30'
-                  : 'w-2 bg-[#142C25]/25'
+                  : 'w-2 bg-[#1B3B2B]/25'
               }`}
             />
           ))}

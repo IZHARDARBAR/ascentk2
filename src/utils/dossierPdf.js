@@ -9,10 +9,10 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
     .map(
       (d) => `
       <tr>
-        <td style="padding:10px;border-bottom:1px solid #D8D5CA;font-weight:600;color:#142C25;">Day ${d.day}</td>
-        <td style="padding:10px;border-bottom:1px solid #D8D5CA;font-weight:600;">${d.route}</td>
-        <td style="padding:10px;border-bottom:1px solid #D8D5CA;">${d.elevation}</td>
-        <td style="padding:10px;border-bottom:1px solid #D8D5CA;">${d.accommodation}</td>
+        <td style="padding:10px;border-bottom:1px solid #E4DCCB;font-weight:600;color:#1B3B2B;">Day ${d.day}</td>
+        <td style="padding:10px;border-bottom:1px solid #E4DCCB;font-weight:600;">${d.route}</td>
+        <td style="padding:10px;border-bottom:1px solid #E4DCCB;">${d.elevation}</td>
+        <td style="padding:10px;border-bottom:1px solid #E4DCCB;">${d.accommodation}</td>
       </tr>`
     )
     .join('');
@@ -25,7 +25,7 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
     .map(
       (cat) => `
       <div style="margin-bottom:12px;">
-        <div style="font-weight:700;color:#142C25;margin-bottom:4px;">${cat.category}</div>
+        <div style="font-weight:700;color:#1B3B2B;margin-bottom:4px;">${cat.category}</div>
         <div style="font-size:12px;color:#333;">${cat.items.join(' · ')}</div>
       </div>`
     )
@@ -37,23 +37,23 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
       <head>
         <title>${trek.name} — AscentK2 Treks Dossier</title>
         <style>
-          body { font-family: Arial, sans-serif; color: #151A18; margin: 0; padding: 32px; background: #fff; }
-          .header { background: #142C25; color: #fff; padding: 28px; border-radius: 8px; margin-bottom: 24px; }
-          .gold { color: #C5A46D; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+          body { font-family: Arial, sans-serif; color: #131E18; margin: 0; padding: 32px; background: #fff; }
+          .header { background: #1B3B2B; color: #fff; padding: 28px; border-radius: 8px; margin-bottom: 24px; }
+          .gold { color: #D96846; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
           h1 { margin: 8px 0 6px; font-size: 28px; }
           .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-          .stat-box { background: #F6F5F0; border: 1px solid #D8D5CA; padding: 12px; border-radius: 6px; }
+          .stat-box { background: #FAF6EE; border: 1px solid #E4DCCB; padding: 12px; border-radius: 6px; }
           .stat-label { font-size: 10px; text-transform: uppercase; color: #666; }
-          .stat-val { font-size: 14px; font-weight: 700; margin-top: 4px; color: #142C25; }
-          h2 { font-size: 18px; color: #142C25; border-bottom: 2px solid #C5A46D; padding-bottom: 6px; margin-top: 26px; }
+          .stat-val { font-size: 14px; font-weight: 700; margin-top: 4px; color: #1B3B2B; }
+          h2 { font-size: 18px; color: #1B3B2B; border-bottom: 2px solid #D96846; padding-bottom: 6px; margin-top: 26px; }
           table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-          th { background: #151A18; color: #C5A46D; text-align: left; padding: 10px; font-size: 11px; text-transform: uppercase; }
+          th { background: #131E18; color: #D96846; text-align: left; padding: 10px; font-size: 11px; text-transform: uppercase; }
           @media print { body { padding: 12px; } .no-print { display: none; } }
         </style>
       </head>
       <body>
         <div class="no-print" style="text-align:right;margin-bottom:14px;">
-          <button onclick="window.print()" style="background:#142C25;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;">
+          <button onclick="window.print()" style="background:#1B3B2B;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;">
             Save as PDF / Print Brochure
           </button>
         </div>
@@ -86,7 +86,7 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
         <h2>Essential Packing Checklist</h2>
         ${gearHtml}
 
-        <div style="margin-top:30px;padding-top:14px;border-top:1px solid #D8D5CA;font-size:11px;color:#666;">
+        <div style="margin-top:30px;padding-top:14px;border-top:1px solid #E4DCCB;font-size:11px;color:#666;">
           AscentK2 Treks · Main Bazaar, Gilgit, Gilgit-Baltistan, Pakistan · info@ascentk2treks.com · +92-355-5550192
         </div>
       </body>

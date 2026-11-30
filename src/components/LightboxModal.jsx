@@ -30,7 +30,7 @@ export default function LightboxModal({ images, currentIndex, onClose, onChangeI
           <button
             onClick={onClose}
             aria-label="Close gallery"
-            className="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-[#C5A46D] text-white hover:text-[#151A18] transition"
+            className="absolute top-5 right-5 p-2.5 rounded-full bg-white/10 hover:bg-[#D96846] text-white hover:text-[#131E18] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -43,7 +43,7 @@ export default function LightboxModal({ images, currentIndex, onClose, onChangeI
                   onChangeIndex((currentIndex - 1 + images.length) % images.length);
                 }}
                 aria-label="Previous photo"
-                className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-[#C5A46D] text-white hover:text-[#151A18] transition"
+                className="absolute left-4 sm:left-8 p-3 rounded-full bg-white/10 hover:bg-[#D96846] text-white hover:text-[#131E18] transition"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
@@ -54,7 +54,7 @@ export default function LightboxModal({ images, currentIndex, onClose, onChangeI
                   onChangeIndex((currentIndex + 1) % images.length);
                 }}
                 aria-label="Next photo"
-                className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-[#C5A46D] text-white hover:text-[#151A18] transition"
+                className="absolute right-4 sm:right-8 p-3 rounded-full bg-white/10 hover:bg-[#D96846] text-white hover:text-[#131E18] transition"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>

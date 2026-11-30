@@ -385,8 +385,8 @@ export default function AdminPage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#151A18] flex items-center justify-center text-white">
-        <span className="text-sm tracking-widest uppercase text-[#C5A46D]">
+      <div className="min-h-screen bg-[#131E18] flex items-center justify-center text-white">
+        <span className="text-sm tracking-widest uppercase text-[#D96846]">
           Verifying Session...
         </span>
       </div>
@@ -395,9 +395,9 @@ export default function AdminPage() {
 
   if (!adminUser) {
     return (
-      <div className="min-h-screen bg-[#151A18] flex items-center justify-center px-6 pt-28 pb-16">
-        <div className="w-full max-w-md bg-[#142C25] border border-white/15 rounded-2xl p-8 text-white shadow-2xl">
-          <div className="w-12 h-12 rounded-full bg-[#C5A46D]/20 text-[#C5A46D] flex items-center justify-center mb-5">
+      <div className="min-h-screen bg-[#131E18] flex items-center justify-center px-6 pt-28 pb-16">
+        <div className="w-full max-w-md bg-[#1B3B2B] border border-white/15 rounded-2xl p-8 text-white shadow-2xl">
+          <div className="w-12 h-12 rounded-full bg-[#D96846]/20 text-[#D96846] flex items-center justify-center mb-5">
             <Lock className="w-5 h-5" />
           </div>
           <h1 className="font-serif text-3xl font-semibold">Admin Sign In</h1>
@@ -424,7 +424,7 @@ export default function AdminPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your email"
-                className="w-full px-4 py-3 rounded-lg bg-[#151A18] border border-white/20 text-white text-sm focus:outline-none focus:border-[#C5A46D]"
+                className="w-full px-4 py-3 rounded-lg bg-[#131E18] border border-white/20 text-white text-sm focus:outline-none focus:border-[#D96846]"
               />
             </div>
             <div>
@@ -437,14 +437,14 @@ export default function AdminPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 rounded-lg bg-[#151A18] border border-white/20 text-white text-sm focus:outline-none focus:border-[#C5A46D]"
+                className="w-full px-4 py-3 rounded-lg bg-[#131E18] border border-white/20 text-white text-sm focus:outline-none focus:border-[#D96846]"
               />
             </div>
             {authError && <p className="text-xs text-red-400">{authError}</p>}
             <button
               type="submit"
               disabled={signingIn || !isFirebaseConfigured}
-              className="w-full bg-[#C5A46D] hover:bg-[#d4b682] disabled:opacity-50 text-[#151A18] font-semibold py-3 rounded-full text-sm transition"
+              className="w-full bg-[#D96846] hover:bg-[#E57D5D] disabled:opacity-50 text-[#131E18] font-semibold py-3 rounded-full text-sm transition"
             >
               {signingIn ? 'Signing In...' : 'Sign In to Dashboard'}
             </button>
@@ -455,22 +455,22 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F6F5F0] pt-28 pb-20">
+    <div className="min-h-screen bg-[#FAF6EE] pt-28 pb-20">
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#142C25] text-white border border-[#C5A46D] px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-medium">
-          <CheckCircle2 className="w-4 h-4 text-[#C5A46D]" />
+        <div className="fixed bottom-6 right-6 z-50 bg-[#1B3B2B] text-white border border-[#D96846] px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+          <CheckCircle2 className="w-4 h-4 text-[#D96846]" />
           <span>{toast}</span>
         </div>
       )}
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Top Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#D8D5CA]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-[#E4DCCB]">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C5A46D]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
               Signed in as {adminUser.email}
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#151A18] mt-1">
+            <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] mt-1">
               Admin Dashboard
             </h1>
           </div>
@@ -478,21 +478,21 @@ export default function AdminPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={openCreateArticle}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C5A46D] hover:bg-[#d4b682] text-[#151A18] text-sm font-semibold transition shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] text-sm font-semibold transition shadow-sm"
             >
               <Plus className="w-4 h-4" />
               <span>New Journal Post</span>
             </button>
             <button
               onClick={openCreateTrek}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#142C25] hover:bg-[#151A18] text-white text-sm font-semibold transition shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1B3B2B] hover:bg-[#131E18] text-white text-sm font-semibold transition shadow-sm"
             >
-              <Plus className="w-4 h-4 text-[#C5A46D]" />
+              <Plus className="w-4 h-4 text-[#D96846]" />
               <span>Add New Trek</span>
             </button>
             <button
               onClick={logoutAdmin}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#D8D5CA] bg-white text-xs font-semibold text-[#151A18] hover:border-red-500 hover:text-red-600 transition"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#E4DCCB] bg-white text-xs font-semibold text-[#131E18] hover:border-red-500 hover:text-red-600 transition"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -518,8 +518,8 @@ export default function AdminPage() {
               }}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition ${
                 activeTab === tab.id
-                  ? 'bg-[#142C25] text-white shadow-sm'
-                  : 'bg-white text-[#151A18]/80 border border-[#D8D5CA] hover:border-[#142C25]'
+                  ? 'bg-[#1B3B2B] text-white shadow-sm'
+                  : 'bg-white text-[#131E18]/80 border border-[#E4DCCB] hover:border-[#1B3B2B]'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -531,21 +531,21 @@ export default function AdminPage() {
         {/* OVERVIEW */}
         {activeTab === 'overview' && !editingTrek && !editingArticle && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#151A18]/60">Total Treks</span>
-              <div className="font-serif text-4xl font-bold text-[#142C25] mt-2">{treks.length}</div>
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-6">
+              <span className="text-xs uppercase tracking-wider text-[#131E18]/60">Total Treks</span>
+              <div className="font-serif text-4xl font-bold text-[#1B3B2B] mt-2">{treks.length}</div>
             </div>
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#151A18]/60">Journal Articles</span>
-              <div className="font-serif text-4xl font-bold text-[#C5A46D] mt-2">{articles.length}</div>
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-6">
+              <span className="text-xs uppercase tracking-wider text-[#131E18]/60">Journal Articles</span>
+              <div className="font-serif text-4xl font-bold text-[#D96846] mt-2">{articles.length}</div>
             </div>
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#151A18]/60">Total Inquiries</span>
-              <div className="font-serif text-4xl font-bold text-[#142C25] mt-2">{inquiries.length}</div>
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-6">
+              <span className="text-xs uppercase tracking-wider text-[#131E18]/60">Total Inquiries</span>
+              <div className="font-serif text-4xl font-bold text-[#1B3B2B] mt-2">{inquiries.length}</div>
             </div>
-            <div className="bg-white border border-[#D8D5CA] rounded-xl p-6">
-              <span className="text-xs uppercase tracking-wider text-[#151A18]/60">New Leads</span>
-              <div className="font-serif text-4xl font-bold text-[#151A18] mt-2">
+            <div className="bg-white border border-[#E4DCCB] rounded-xl p-6">
+              <span className="text-xs uppercase tracking-wider text-[#131E18]/60">New Leads</span>
+              <div className="font-serif text-4xl font-bold text-[#131E18] mt-2">
                 {inquiries.filter((i) => i.status === 'New').length}
               </div>
             </div>
@@ -556,20 +556,20 @@ export default function AdminPage() {
         {activeTab === 'treks' && !editingTrek && (
           <div className="space-y-6">
             <div className="relative max-w-md">
-              <Search className="w-4 h-4 text-[#151A18]/50 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#131E18]/50 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search treks by name or valley..."
-                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#D8D5CA] rounded-full text-sm focus:outline-none focus:border-[#142C25]"
+                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#E4DCCB] rounded-full text-sm focus:outline-none focus:border-[#1B3B2B]"
               />
             </div>
 
-            <div className="bg-white border border-[#D8D5CA] rounded-xl overflow-hidden shadow-sm">
+            <div className="bg-white border border-[#E4DCCB] rounded-xl overflow-hidden shadow-sm">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#142C25] text-white text-xs uppercase tracking-wider">
+                  <thead className="bg-[#1B3B2B] text-white text-xs uppercase tracking-wider">
                     <tr>
                       <th className="px-6 py-4">Trek Name</th>
                       <th className="px-6 py-4">Duration</th>
@@ -580,27 +580,27 @@ export default function AdminPage() {
                       <th className="px-6 py-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#D8D5CA]/60">
+                  <tbody className="divide-y divide-[#E4DCCB]/60">
                     {filteredTreks.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-6 py-12 text-center text-[#151A18]/60">
+                        <td colSpan={7} className="px-6 py-12 text-center text-[#131E18]/60">
                           No treks found. Click &ldquo;Add New Trek&rdquo; above to create your first expedition.
                         </td>
                       </tr>
                     ) : (
                       filteredTreks.map((trek) => (
-                        <tr key={trek.id} className="hover:bg-[#F6F5F0]/50">
+                        <tr key={trek.id} className="hover:bg-[#FAF6EE]/50">
                           <td className="px-6 py-4">
-                            <div className="font-semibold text-[#151A18]">{trek.name}</div>
-                            <div className="text-xs text-[#151A18]/60">{trek.location}</div>
+                            <div className="font-semibold text-[#131E18]">{trek.name}</div>
+                            <div className="text-xs text-[#131E18]/60">{trek.location}</div>
                           </td>
                           <td className="px-6 py-4">{trek.durationLabel}</td>
                           <td className="px-6 py-4">
-                            <span className="px-2.5 py-1 rounded-sm text-xs font-medium bg-[#F6F5F0] border border-[#D8D5CA]">
+                            <span className="px-2.5 py-1 rounded-sm text-xs font-medium bg-[#FAF6EE] border border-[#E4DCCB]">
                               {trek.difficulty}
                             </span>
                           </td>
-                          <td className="px-6 py-4 text-[#142C25] font-medium">
+                          <td className="px-6 py-4 text-[#1B3B2B] font-medium">
                             {trek.itinerary?.length || 0} Stops
                           </td>
                           <td className="px-6 py-4 font-semibold">
@@ -614,8 +614,8 @@ export default function AdminPage() {
                               }}
                               className={`p-1.5 rounded-full transition ${
                                 trek.featured
-                                  ? 'text-[#C5A46D] bg-[#142C25]'
-                                  : 'text-[#151A18]/30 hover:text-[#151A18]'
+                                  ? 'text-[#D96846] bg-[#1B3B2B]'
+                                  : 'text-[#131E18]/30 hover:text-[#131E18]'
                               }`}
                             >
                               <Star className={`w-4 h-4 ${trek.featured ? 'fill-current' : ''}`} />
@@ -625,13 +625,13 @@ export default function AdminPage() {
                             <div className="inline-flex items-center gap-2">
                               <Link
                                 to={`/treks/${trek.slug}`}
-                                className="p-2 rounded-lg border border-[#D8D5CA] hover:border-[#142C25] text-[#151A18]/75"
+                                className="p-2 rounded-lg border border-[#E4DCCB] hover:border-[#1B3B2B] text-[#131E18]/75"
                               >
                                 <ExternalLink className="w-4 h-4" />
                               </Link>
                               <button
                                 onClick={() => openEditTrek(trek)}
-                                className="p-2 rounded-lg border border-[#D8D5CA] hover:border-[#142C25] text-[#142C25]"
+                                className="p-2 rounded-lg border border-[#E4DCCB] hover:border-[#1B3B2B] text-[#1B3B2B]"
                               >
                                 <Pencil className="w-4 h-4" />
                               </button>
@@ -640,7 +640,7 @@ export default function AdminPage() {
                                   await deleteTrek(trek.id);
                                   showToast(`Deleted ${trek.name}`);
                                 }}
-                                className="p-2 rounded-lg border border-[#D8D5CA] hover:border-red-500 text-red-600"
+                                className="p-2 rounded-lg border border-[#E4DCCB] hover:border-red-500 text-red-600"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -660,21 +660,21 @@ export default function AdminPage() {
         {editingTrek && (
           <form
             onSubmit={handleSaveTrek}
-            className="bg-white border border-[#D8D5CA] rounded-xl p-6 sm:p-10 space-y-10 shadow-sm"
+            className="bg-white border border-[#E4DCCB] rounded-xl p-6 sm:p-10 space-y-10 shadow-sm"
           >
-            <div className="flex items-center justify-between pb-6 border-b border-[#D8D5CA]">
+            <div className="flex items-center justify-between pb-6 border-b border-[#E4DCCB]">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#151A18]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#131E18]">
                   {isCreatingTrek ? 'Create New Trek & Itinerary' : `Editing: ${editingTrek.name}`}
                 </h2>
-                <p className="text-xs text-[#151A18]/60 mt-1">
+                <p className="text-xs text-[#131E18]/60 mt-1">
                   Saves directly to Cloud Firestore in real time.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingTrek(null)}
-                className="p-2 rounded-full border border-[#D8D5CA] hover:bg-[#F6F5F0]"
+                className="p-2 rounded-full border border-[#E4DCCB] hover:bg-[#FAF6EE]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -690,7 +690,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingTrek.name}
                   onChange={(e) => setEditingTrek({ ...editingTrek, name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div>
@@ -702,7 +702,7 @@ export default function AdminPage() {
                   disabled={!isCreatingTrek}
                   value={editingTrek.slug}
                   onChange={(e) => setEditingTrek({ ...editingTrek, slug: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm disabled:bg-[#F6F5F0]"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm disabled:bg-[#FAF6EE]"
                 />
               </div>
               <div>
@@ -713,7 +713,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingTrek.location}
                   onChange={(e) => setEditingTrek({ ...editingTrek, location: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
 
@@ -726,7 +726,7 @@ export default function AdminPage() {
                   min="1"
                   value={editingTrek.durationDays}
                   onChange={(e) => setEditingTrek({ ...editingTrek, durationDays: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div>
@@ -736,7 +736,7 @@ export default function AdminPage() {
                 <select
                   value={editingTrek.difficulty}
                   onChange={(e) => setEditingTrek({ ...editingTrek, difficulty: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 >
                   <option value="Easy">Easy</option>
                   <option value="Moderate">Moderate</option>
@@ -753,7 +753,7 @@ export default function AdminPage() {
                   min="100"
                   value={editingTrek.startingPrice}
                   onChange={(e) => setEditingTrek({ ...editingTrek, startingPrice: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
 
@@ -765,7 +765,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingTrek.maxAltitude}
                   onChange={(e) => setEditingTrek({ ...editingTrek, maxAltitude: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div>
@@ -776,7 +776,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingTrek.bestSeason}
                   onChange={(e) => setEditingTrek({ ...editingTrek, bestSeason: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div className="flex items-center gap-3 pt-6">
@@ -785,7 +785,7 @@ export default function AdminPage() {
                   type="checkbox"
                   checked={editingTrek.featured}
                   onChange={(e) => setEditingTrek({ ...editingTrek, featured: e.target.checked })}
-                  className="w-4 h-4 accent-[#142C25]"
+                  className="w-4 h-4 accent-[#1B3B2B]"
                 />
                 <label htmlFor="featuredCheckbox" className="text-sm font-medium">
                   Feature on Homepage
@@ -801,13 +801,13 @@ export default function AdminPage() {
                 type="text"
                 value={editingTrek.tagline}
                 onChange={(e) => setEditingTrek({ ...editingTrek, tagline: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
               />
             </div>
 
             {/* IMAGES */}
-            <div className="pt-6 border-t border-[#D8D5CA] space-y-6">
-              <h3 className="font-serif text-2xl font-semibold text-[#151A18]">
+            <div className="pt-6 border-t border-[#E4DCCB] space-y-6">
+              <h3 className="font-serif text-2xl font-semibold text-[#131E18]">
                 Trek Photography (Paste URL or Upload)
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -820,10 +820,10 @@ export default function AdminPage() {
                       type="url"
                       value={editingTrek.cardImage}
                       onChange={(e) => setEditingTrek({ ...editingTrek, cardImage: e.target.value })}
-                      className="flex-1 px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                      className="flex-1 px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                     />
-                    <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#142C25] text-white text-xs font-semibold cursor-pointer hover:bg-[#151A18]">
-                      <Upload className="w-3.5 h-3.5 text-[#C5A46D]" />
+                    <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1B3B2B] text-white text-xs font-semibold cursor-pointer hover:bg-[#131E18]">
+                      <Upload className="w-3.5 h-3.5 text-[#D96846]" />
                       <span>{uploadingField === 'treks-card' ? '...' : 'Upload'}</span>
                       <input
                         type="file"
@@ -841,7 +841,7 @@ export default function AdminPage() {
                     <img
                       src={editingTrek.cardImage}
                       alt="Card preview"
-                      className="h-28 w-44 object-cover rounded-lg border border-[#D8D5CA]"
+                      className="h-28 w-44 object-cover rounded-lg border border-[#E4DCCB]"
                     />
                   )}
                 </div>
@@ -855,10 +855,10 @@ export default function AdminPage() {
                       type="url"
                       value={editingTrek.heroImage || ''}
                       onChange={(e) => setEditingTrek({ ...editingTrek, heroImage: e.target.value })}
-                      className="flex-1 px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                      className="flex-1 px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                     />
-                    <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#142C25] text-white text-xs font-semibold cursor-pointer hover:bg-[#151A18]">
-                      <Upload className="w-3.5 h-3.5 text-[#C5A46D]" />
+                    <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1B3B2B] text-white text-xs font-semibold cursor-pointer hover:bg-[#131E18]">
+                      <Upload className="w-3.5 h-3.5 text-[#D96846]" />
                       <span>{uploadingField === 'treks-hero' ? '...' : 'Upload'}</span>
                       <input
                         type="file"
@@ -876,7 +876,7 @@ export default function AdminPage() {
                     <img
                       src={editingTrek.heroImage}
                       alt="Hero preview"
-                      className="h-28 w-44 object-cover rounded-lg border border-[#D8D5CA]"
+                      className="h-28 w-44 object-cover rounded-lg border border-[#E4DCCB]"
                     />
                   )}
                 </div>
@@ -884,18 +884,18 @@ export default function AdminPage() {
             </div>
 
             {/* FIXED GROUP DEPARTURES */}
-            <div className="pt-6 border-t border-[#D8D5CA] space-y-4">
+            <div className="pt-6 border-t border-[#E4DCCB] space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#151A18] flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-[#C5A46D]" />
+                <h3 className="font-serif text-2xl font-semibold text-[#131E18] flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-[#D96846]" />
                   <span>Fixed Group Departures</span>
                 </h3>
                 <button
                   type="button"
                   onClick={addDeparture}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142C25] text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1B3B2B] text-white text-xs font-semibold"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <Plus className="w-3.5 h-3.5 text-[#D96846]" />
                   <span>Add Departure</span>
                 </button>
               </div>
@@ -903,7 +903,7 @@ export default function AdminPage() {
               {(editingTrek.departures || []).map((dep, idx) => (
                 <div
                   key={dep.id || idx}
-                  className="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 rounded-xl bg-[#F6F5F0] border border-[#D8D5CA] items-end"
+                  className="grid grid-cols-1 sm:grid-cols-5 gap-3 p-4 rounded-xl bg-[#FAF6EE] border border-[#E4DCCB] items-end"
                 >
                   <div>
                     <label className="block text-[11px] font-semibold uppercase mb-1">Dates</label>
@@ -911,7 +911,7 @@ export default function AdminPage() {
                       type="text"
                       value={dep.dates}
                       onChange={(e) => updateDeparture(idx, 'dates', e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                     />
                   </div>
                   <div>
@@ -920,7 +920,7 @@ export default function AdminPage() {
                       type="text"
                       value={dep.window}
                       onChange={(e) => updateDeparture(idx, 'window', e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                     />
                   </div>
                   <div>
@@ -929,7 +929,7 @@ export default function AdminPage() {
                       type="number"
                       value={dep.spotsLeft}
                       onChange={(e) => updateDeparture(idx, 'spotsLeft', e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                     />
                   </div>
                   <div>
@@ -937,7 +937,7 @@ export default function AdminPage() {
                     <select
                       value={dep.status}
                       onChange={(e) => updateDeparture(idx, 'status', e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                      className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                     >
                       <option value="Guaranteed">Guaranteed</option>
                       <option value="Available">Available</option>
@@ -956,17 +956,17 @@ export default function AdminPage() {
             </div>
 
             {/* ITINERARY BUILDER */}
-            <div className="pt-6 border-t border-[#D8D5CA] space-y-5">
+            <div className="pt-6 border-t border-[#E4DCCB] space-y-5">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif text-2xl font-semibold text-[#151A18]">
+                <h3 className="font-serif text-2xl font-semibold text-[#131E18]">
                   Day-by-Day Itinerary Builder
                 </h3>
                 <button
                   type="button"
                   onClick={addItineraryDay}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142C25] text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1B3B2B] text-white text-xs font-semibold"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <Plus className="w-3.5 h-3.5 text-[#D96846]" />
                   <span>Add Day</span>
                 </button>
               </div>
@@ -975,10 +975,10 @@ export default function AdminPage() {
                 {editingTrek.itinerary.map((dayItem, idx) => (
                   <div
                     key={idx}
-                    className="p-5 rounded-xl bg-[#F6F5F0] border border-[#D8D5CA] space-y-4"
+                    className="p-5 rounded-xl bg-[#FAF6EE] border border-[#E4DCCB] space-y-4"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-widest text-[#142C25]">
+                      <span className="text-xs font-bold uppercase tracking-widest text-[#1B3B2B]">
                         Stop #{idx + 1}
                       </span>
                       <button
@@ -997,7 +997,7 @@ export default function AdminPage() {
                           type="number"
                           value={dayItem.day}
                           onChange={(e) => updateItineraryDay(idx, 'day', e.target.value)}
-                          className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                          className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                         />
                       </div>
                       <div className="lg:col-span-2">
@@ -1006,7 +1006,7 @@ export default function AdminPage() {
                           type="text"
                           value={dayItem.route}
                           onChange={(e) => updateItineraryDay(idx, 'route', e.target.value)}
-                          className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                          className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                         />
                       </div>
                       <div>
@@ -1021,7 +1021,7 @@ export default function AdminPage() {
                             updateItineraryDay(idx, 'elevationNum', num);
                             updateItineraryDay(idx, 'elevation', `${Number(num).toLocaleString()}m`);
                           }}
-                          className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                          className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                         />
                       </div>
                       <div>
@@ -1032,7 +1032,7 @@ export default function AdminPage() {
                           type="text"
                           value={dayItem.accommodation}
                           onChange={(e) => updateItineraryDay(idx, 'accommodation', e.target.value)}
-                          className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                          className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                         />
                       </div>
                     </div>
@@ -1045,7 +1045,7 @@ export default function AdminPage() {
                         rows={2}
                         value={dayItem.description}
                         onChange={(e) => updateItineraryDay(idx, 'description', e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-sm"
+                        className="w-full px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-sm"
                       />
                     </div>
                   </div>
@@ -1054,7 +1054,7 @@ export default function AdminPage() {
             </div>
 
             {/* HIGHLIGHTS & INCLUSIONS */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#D8D5CA]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#E4DCCB]">
               {[
                 { key: 'highlights', label: 'Key Highlights' },
                 { key: 'inclusions', label: 'Inclusions' },
@@ -1067,7 +1067,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => addListItem(section.key)}
-                      className="text-xs font-semibold text-[#142C25] hover:underline"
+                      className="text-xs font-semibold text-[#1B3B2B] hover:underline"
                     >
                       + Add Item
                     </button>
@@ -1078,7 +1078,7 @@ export default function AdminPage() {
                         type="text"
                         value={val}
                         onChange={(e) => updateListItem(section.key, idx, e.target.value)}
-                        className="flex-1 px-3 py-2 rounded-lg border border-[#D8D5CA] text-sm"
+                        className="flex-1 px-3 py-2 rounded-lg border border-[#E4DCCB] text-sm"
                       />
                       <button
                         type="button"
@@ -1093,20 +1093,20 @@ export default function AdminPage() {
               ))}
             </div>
 
-            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#D8D5CA]">
+            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#E4DCCB]">
               <button
                 type="button"
                 onClick={() => setEditingTrek(null)}
-                className="px-6 py-2.5 rounded-full border border-[#D8D5CA] text-sm font-semibold"
+                className="px-6 py-2.5 rounded-full border border-[#E4DCCB] text-sm font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-8 py-2.5 rounded-full bg-[#142C25] hover:bg-[#151A18] disabled:opacity-60 text-white text-sm font-semibold shadow-md"
+                className="inline-flex items-center gap-2 px-8 py-2.5 rounded-full bg-[#1B3B2B] hover:bg-[#131E18] disabled:opacity-60 text-white text-sm font-semibold shadow-md"
               >
-                <Save className="w-4 h-4 text-[#C5A46D]" />
+                <Save className="w-4 h-4 text-[#D96846]" />
                 <span>{saving ? 'Saving...' : 'Save Trek & Itinerary'}</span>
               </button>
             </div>
@@ -1117,32 +1117,32 @@ export default function AdminPage() {
         {activeTab === 'journal' && !editingArticle && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-[#151A18]/70">
+              <p className="text-sm text-[#131E18]/70">
                 Manage articles published on{' '}
-                <Link to="/journal" className="text-[#142C25] font-semibold underline">
+                <Link to="/journal" className="text-[#1B3B2B] font-semibold underline">
                   /journal
                 </Link>
                 .
               </p>
               <button
                 onClick={openCreateArticle}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#142C25] text-white text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1B3B2B] text-white text-xs font-semibold"
               >
-                <Plus className="w-4 h-4 text-[#C5A46D]" />
+                <Plus className="w-4 h-4 text-[#D96846]" />
                 <span>Write New Article</span>
               </button>
             </div>
 
             {articles.length === 0 ? (
-              <div className="bg-white border border-[#D8D5CA] rounded-xl p-12 text-center">
-                <p className="font-serif text-2xl text-[#151A18]">No journal articles yet.</p>
+              <div className="bg-white border border-[#E4DCCB] rounded-xl p-12 text-center">
+                <p className="font-serif text-2xl text-[#131E18]">No journal articles yet.</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {articles.map((article) => (
                   <div
                     key={article.id}
-                    className="bg-white border border-[#D8D5CA] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm"
+                    className="bg-white border border-[#E4DCCB] rounded-xl overflow-hidden flex flex-col justify-between shadow-sm"
                   >
                     <div>
                       <img
@@ -1151,22 +1151,22 @@ export default function AdminPage() {
                         className="w-full h-44 object-cover"
                       />
                       <div className="p-5 space-y-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#C5A46D]">
+                        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#D96846]">
                           {article.category} · {article.date}
                         </span>
-                        <h3 className="font-serif text-xl font-semibold text-[#151A18]">
+                        <h3 className="font-serif text-xl font-semibold text-[#131E18]">
                           {article.title}
                         </h3>
-                        <p className="text-xs text-[#151A18]/70 line-clamp-2">{article.excerpt}</p>
+                        <p className="text-xs text-[#131E18]/70 line-clamp-2">{article.excerpt}</p>
                       </div>
                     </div>
 
-                    <div className="px-5 py-3.5 border-t border-[#D8D5CA]/60 flex items-center justify-between bg-[#F6F5F0]/50">
-                      <span className="text-xs text-[#151A18]/60">{article.readTime}</span>
+                    <div className="px-5 py-3.5 border-t border-[#E4DCCB]/60 flex items-center justify-between bg-[#FAF6EE]/50">
+                      <span className="text-xs text-[#131E18]/60">{article.readTime}</span>
                       <div className="inline-flex items-center gap-2">
                         <button
                           onClick={() => openEditArticle(article)}
-                          className="p-2 rounded-lg border border-[#D8D5CA] bg-white hover:border-[#142C25] text-[#142C25]"
+                          className="p-2 rounded-lg border border-[#E4DCCB] bg-white hover:border-[#1B3B2B] text-[#1B3B2B]"
                         >
                           <Pencil className="w-4 h-4" />
                         </button>
@@ -1175,7 +1175,7 @@ export default function AdminPage() {
                             await deleteArticle(article.id);
                             showToast(`Removed article: ${article.title}`);
                           }}
-                          className="p-2 rounded-lg border border-[#D8D5CA] bg-white hover:border-red-500 text-red-600"
+                          className="p-2 rounded-lg border border-[#E4DCCB] bg-white hover:border-red-500 text-red-600"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1192,16 +1192,16 @@ export default function AdminPage() {
         {editingArticle && (
           <form
             onSubmit={handleSaveArticle}
-            className="bg-white border border-[#D8D5CA] rounded-xl p-6 sm:p-10 space-y-8 shadow-sm"
+            className="bg-white border border-[#E4DCCB] rounded-xl p-6 sm:p-10 space-y-8 shadow-sm"
           >
-            <div className="flex items-center justify-between pb-6 border-b border-[#D8D5CA]">
-              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#151A18]">
+            <div className="flex items-center justify-between pb-6 border-b border-[#E4DCCB]">
+              <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#131E18]">
                 {isCreatingArticle ? 'Write New Journal Article' : `Editing: ${editingArticle.title}`}
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingArticle(null)}
-                className="p-2 rounded-full border border-[#D8D5CA] hover:bg-[#F6F5F0]"
+                className="p-2 rounded-full border border-[#E4DCCB] hover:bg-[#FAF6EE]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1217,7 +1217,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingArticle.title}
                   onChange={(e) => setEditingArticle({ ...editingArticle, title: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div>
@@ -1230,7 +1230,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setEditingArticle({ ...editingArticle, category: e.target.value })
                   }
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div>
@@ -1241,7 +1241,7 @@ export default function AdminPage() {
                   type="text"
                   value={editingArticle.author}
                   onChange={(e) => setEditingArticle({ ...editingArticle, author: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -1253,7 +1253,7 @@ export default function AdminPage() {
                     type="text"
                     value={editingArticle.date}
                     onChange={(e) => setEditingArticle({ ...editingArticle, date: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                   />
                 </div>
                 <div>
@@ -1266,7 +1266,7 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setEditingArticle({ ...editingArticle, readTime: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                    className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                   />
                 </div>
               </div>
@@ -1283,10 +1283,10 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setEditingArticle({ ...editingArticle, coverImage: e.target.value })
                   }
-                  className="flex-1 px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                  className="flex-1 px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                 />
-                <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#142C25] text-white text-xs font-semibold cursor-pointer">
-                  <Upload className="w-3.5 h-3.5 text-[#C5A46D]" />
+                <label className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1B3B2B] text-white text-xs font-semibold cursor-pointer">
+                  <Upload className="w-3.5 h-3.5 text-[#D96846]" />
                   <span>{uploadingField === 'journal' ? '...' : 'Upload'}</span>
                   <input
                     type="file"
@@ -1304,7 +1304,7 @@ export default function AdminPage() {
                 <img
                   src={editingArticle.coverImage}
                   alt="Cover preview"
-                  className="h-32 w-56 object-cover rounded-lg border border-[#D8D5CA]"
+                  className="h-32 w-56 object-cover rounded-lg border border-[#E4DCCB]"
                 />
               )}
             </div>
@@ -1317,21 +1317,21 @@ export default function AdminPage() {
                 rows={2}
                 value={editingArticle.excerpt}
                 onChange={(e) => setEditingArticle({ ...editingArticle, excerpt: e.target.value })}
-                className="w-full px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                className="w-full px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
               />
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-[#D8D5CA]">
+            <div className="space-y-4 pt-4 border-t border-[#E4DCCB]">
               <div className="flex items-center justify-between">
-                <h3 className="font-serif text-xl font-semibold text-[#151A18]">
+                <h3 className="font-serif text-xl font-semibold text-[#131E18]">
                   Article Paragraphs
                 </h3>
                 <button
                   type="button"
                   onClick={addArticleParagraph}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#142C25] text-white text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1B3B2B] text-white text-xs font-semibold"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <Plus className="w-3.5 h-3.5 text-[#D96846]" />
                   <span>Add Paragraph</span>
                 </button>
               </div>
@@ -1343,7 +1343,7 @@ export default function AdminPage() {
                     value={para}
                     onChange={(e) => updateArticleParagraph(idx, e.target.value)}
                     placeholder={`Paragraph ${idx + 1}...`}
-                    className="flex-1 px-4 py-2.5 rounded-lg border border-[#D8D5CA] text-sm"
+                    className="flex-1 px-4 py-2.5 rounded-lg border border-[#E4DCCB] text-sm"
                   />
                   <button
                     type="button"
@@ -1356,20 +1356,20 @@ export default function AdminPage() {
               ))}
             </div>
 
-            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#D8D5CA]">
+            <div className="flex items-center justify-end gap-4 pt-6 border-t border-[#E4DCCB]">
               <button
                 type="button"
                 onClick={() => setEditingArticle(null)}
-                className="px-6 py-2.5 rounded-full border border-[#D8D5CA] text-sm font-semibold"
+                className="px-6 py-2.5 rounded-full border border-[#E4DCCB] text-sm font-semibold"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-8 py-2.5 rounded-full bg-[#142C25] hover:bg-[#151A18] disabled:opacity-60 text-white text-sm font-semibold shadow-md"
+                className="inline-flex items-center gap-2 px-8 py-2.5 rounded-full bg-[#1B3B2B] hover:bg-[#131E18] disabled:opacity-60 text-white text-sm font-semibold shadow-md"
               >
-                <Save className="w-4 h-4 text-[#C5A46D]" />
+                <Save className="w-4 h-4 text-[#D96846]" />
                 <span>{saving ? 'Saving...' : 'Save Article'}</span>
               </button>
             </div>
@@ -1378,12 +1378,12 @@ export default function AdminPage() {
 
         {/* TRAIL CONDITIONS TAB */}
         {activeTab === 'trails' && (
-          <div className="bg-white border border-[#D8D5CA] rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="bg-white border border-[#E4DCCB] rounded-xl p-6 sm:p-8 space-y-6">
             <div>
-              <h2 className="font-serif text-2xl font-semibold text-[#151A18]">
+              <h2 className="font-serif text-2xl font-semibold text-[#131E18]">
                 Live Karakoram Pass &amp; Trail Conditions
               </h2>
-              <p className="text-xs text-[#151A18]/60 mt-1">
+              <p className="text-xs text-[#131E18]/60 mt-1">
                 Updates the status badges inside the Homepage live weather &amp; trail widget.
               </p>
             </div>
@@ -1391,9 +1391,9 @@ export default function AdminPage() {
               {trailStatuses.map((trail) => (
                 <div
                   key={trail.id}
-                  className="p-4 rounded-xl bg-[#F6F5F0] border border-[#D8D5CA] space-y-3"
+                  className="p-4 rounded-xl bg-[#FAF6EE] border border-[#E4DCCB] space-y-3"
                 >
-                  <div className="font-semibold text-sm text-[#151A18]">{trail.name}</div>
+                  <div className="font-semibold text-sm text-[#131E18]">{trail.name}</div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <select
                       value={trail.status}
@@ -1401,7 +1401,7 @@ export default function AdminPage() {
                         await updateTrailStatus(trail.id, { status: e.target.value });
                         showToast(`${trail.name} set to ${e.target.value}`);
                       }}
-                      className="px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-xs font-semibold"
+                      className="px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-xs font-semibold"
                     >
                       <option value="Open">Open</option>
                       <option value="Caution">Caution</option>
@@ -1416,7 +1416,7 @@ export default function AdminPage() {
                           showToast('Trail note saved.');
                         }
                       }}
-                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-[#D8D5CA] bg-white text-xs"
+                      className="sm:col-span-2 px-3 py-2 rounded-lg border border-[#E4DCCB] bg-white text-xs"
                     />
                   </div>
                 </div>
@@ -1429,31 +1429,31 @@ export default function AdminPage() {
         {activeTab === 'inquiries' && (
           <div className="space-y-4">
             {inquiries.length === 0 ? (
-              <div className="bg-white border border-[#D8D5CA] rounded-xl p-12 text-center">
-                <p className="font-serif text-2xl text-[#151A18]">No inquiries in Firestore yet.</p>
+              <div className="bg-white border border-[#E4DCCB] rounded-xl p-12 text-center">
+                <p className="font-serif text-2xl text-[#131E18]">No inquiries in Firestore yet.</p>
               </div>
             ) : (
               inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="bg-white border border-[#D8D5CA] rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                  className="bg-white border border-[#E4DCCB] rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
                 >
                   <div className="space-y-2 max-w-2xl">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-serif text-xl font-semibold text-[#151A18]">
+                      <span className="font-serif text-xl font-semibold text-[#131E18]">
                         {inq.fullName}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#142C25] text-[#C5A46D]">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#1B3B2B] text-[#D96846]">
                         {inq.interestedIn}
                       </span>
-                      <span className="text-xs text-[#151A18]/50">
+                      <span className="text-xs text-[#131E18]/50">
                         {new Date(inq.createdAt).toLocaleDateString()}
                       </span>
                     </div>
-                    <p className="text-xs text-[#151A18]/70">
+                    <p className="text-xs text-[#131E18]/70">
                       {inq.email} · {inq.phone}
                     </p>
-                    <p className="text-sm text-[#151A18]/85 leading-relaxed">{inq.message}</p>
+                    <p className="text-sm text-[#131E18]/85 leading-relaxed">{inq.message}</p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
@@ -1463,7 +1463,7 @@ export default function AdminPage() {
                         await updateInquiryStatus(inq.id, e.target.value);
                         showToast('Inquiry status updated.');
                       }}
-                      className="px-3.5 py-2 rounded-lg border border-[#D8D5CA] text-xs font-semibold bg-[#F6F5F0]"
+                      className="px-3.5 py-2 rounded-lg border border-[#E4DCCB] text-xs font-semibold bg-[#FAF6EE]"
                     >
                       <option value="New">New</option>
                       <option value="Contacted">Contacted</option>
@@ -1474,7 +1474,7 @@ export default function AdminPage() {
                         await deleteInquiry(inq.id);
                         showToast('Inquiry deleted.');
                       }}
-                      className="p-2 rounded-lg border border-[#D8D5CA] text-red-600 hover:border-red-500"
+                      className="p-2 rounded-lg border border-[#E4DCCB] text-red-600 hover:border-red-500"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
