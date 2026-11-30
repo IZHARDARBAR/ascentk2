@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Menu, X, Globe, Check, Languages } from 'lucide-react';
+import { ArrowRight, ChevronDown, Menu, X, Globe, Check } from 'lucide-react';
+// import { Languages } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTreks, CURRENCY_RATES } from '../context/TreksContext';
 
+/*
 const LANGUAGES = [
   { code: 'en', label: 'English', short: 'EN' },
   { code: 'es', label: 'Español', short: 'ES' },
@@ -14,17 +16,18 @@ function getInitialLanguage() {
   const match = document.cookie.match(/googtrans=\/en\/([^;]+)/);
   return match && match[1] ? match[1] : 'en';
 }
+*/
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [treksDropdown, setTreksDropdown] = useState(false);
   const [currencyOpen, setCurrencyOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
-  const [currentLang, setCurrentLang] = useState(getInitialLanguage);
+  // const [langOpen, setLangOpen] = useState(false);
+  // const [currentLang, setCurrentLang] = useState(getInitialLanguage);
 
   const currencyRef = useRef(null);
-  const langRef = useRef(null);
+  // const langRef = useRef(null);
 
   const { currency, setCurrency } = useTreks();
   const location = useLocation();
@@ -47,9 +50,11 @@ export default function Navbar() {
       if (currencyRef.current && !currencyRef.current.contains(e.target)) {
         setCurrencyOpen(false);
       }
+      /*
       if (langRef.current && !langRef.current.contains(e.target)) {
         setLangOpen(false);
       }
+      */
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -59,9 +64,10 @@ export default function Navbar() {
     setMobileOpen(false);
     setTreksDropdown(false);
     setCurrencyOpen(false);
-    setLangOpen(false);
+    // setLangOpen(false);
   }, [location.pathname]);
 
+  /*
   const handleLanguageChange = (langCode) => {
     setLangOpen(false);
     setCurrentLang(langCode);
@@ -74,6 +80,9 @@ export default function Navbar() {
     }
     window.location.reload();
   };
+
+  const activeLangObj = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
+  */
 
   const handleExpeditionsClick = (e) => {
     e.preventDefault();
@@ -91,8 +100,6 @@ export default function Navbar() {
       isActive ? 'text-white' : 'text-white/80 hover:text-white'
     }`;
 
-  const activeLangObj = LANGUAGES.find((l) => l.code === currentLang) || LANGUAGES[0];
-
   return (
     <>
       <header
@@ -103,7 +110,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 xl:px-12 flex items-center justify-between gap-4">
-          {/* Left: Brand Logo (Protected from translation) */}
+          {/* Left: Brand Logo */}
           <Link
             to="/"
             className={`notranslate flex items-center gap-2.5 shrink-0 group ${
@@ -266,9 +273,9 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Right: Language + Currency + Plan Your Trek CTA */}
+          {/* Right: Currency + Plan Your Trek CTA */}
           <div className={`flex items-center gap-2 shrink-0 ${scrolled || !isHeroDarkPage ? '' : 'py-4'}`}>
-            {/* Language Switcher (EN / ES / 中文) */}
+            {/* --- LANGUAGE SWITCHER (COMMENTED OUT FOR NOW — UNCOMMENT TO ENABLE) ---
             <div ref={langRef} className="relative hidden sm:block notranslate">
               <button
                 type="button"
@@ -315,6 +322,7 @@ export default function Navbar() {
                 )}
               </AnimatePresence>
             </div>
+            */}
 
             {/* Currency Switcher */}
             <div ref={currencyRef} className="relative hidden sm:block notranslate">
@@ -447,7 +455,7 @@ export default function Navbar() {
                   </Link>
                 </div>
 
-                {/* Mobile Language Switcher */}
+                {/* --- MOBILE LANGUAGE SWITCHER (COMMENTED OUT — UNCOMMENT TO ENABLE) ---
                 <div className="mt-5 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
                   <span className="text-xs uppercase tracking-wider text-white/75">Language</span>
                   <div className="flex gap-1.5">
@@ -466,9 +474,10 @@ export default function Navbar() {
                     ))}
                   </div>
                 </div>
+                */}
 
                 {/* Mobile Currency Switcher */}
-                <div className="mt-3 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
+                <div className="mt-5 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
                   <span className="text-xs uppercase tracking-wider text-white/75">Currency</span>
                   <div className="flex gap-1.5">
                     {Object.keys(CURRENCY_RATES).map((code) => (
