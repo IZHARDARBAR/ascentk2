@@ -10,15 +10,15 @@ export default function WhatsAppFloat() {
 
   return (
     <a
-      href="https://wa.me/923555550192?text=Hello%20AscentK2%20Treks!%20I%20have%20a%20question%20about%20a%20Karakoram%20trek."
+      href="https://wa.me/923251659599?text=Hello%20AscentK2%20Treks!%20I%20have%20a%20question%20about%20a%20Karakoram%20trek."
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className={`fixed right-5 z-40 inline-flex items-center gap-2.5 bg-[#1B3B2B] hover:bg-[#131E18] text-white border border-[#D96846]/60 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:-translate-y-0.5 group ${
+      className={`fixed right-5 z-40 inline-flex items-center gap-2.5 bg-[#2F5D46] hover:bg-[#244234] text-white border border-[#E0714F]/60 px-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:-translate-y-0.5 group ${
         isTrekDetail ? 'bottom-20 sm:bottom-24' : 'bottom-6'
       }`}
     >
-      <span className="w-7 h-7 rounded-full bg-[#D96846] text-[#131E18] flex items-center justify-center">
+      <span className="w-7 h-7 rounded-full bg-[#E0714F] text-[#244234] flex items-center justify-center">
         <MessageCircle className="w-4 h-4" />
       </span>
       <span className="hidden sm:inline text-xs font-semibold tracking-wide pr-1">

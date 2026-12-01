@@ -47,17 +47,17 @@ export default function KarakoramWeatherWidget() {
   }, []);
 
   const badgeStyle = (status) => {
-    if (status === 'Open') return 'bg-[#1B3B2B] text-[#D96846]';
-    if (status === 'Caution') return 'bg-[#D96846] text-[#131E18]';
+    if (status === 'Open') return 'bg-[#2F5D46] text-[#E0714F]';
+    if (status === 'Caution') return 'bg-[#E0714F] text-[#244234]';
     return 'bg-red-700 text-white';
   };
 
   return (
-    <section className="py-12 bg-[#131E18] text-white border-y border-white/10">
+    <section className="py-12 bg-[#244234] text-white border-y border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Live Weather */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D96846] font-semibold">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold">
             <Sun className="w-4 h-4" />
             <span>Live Karakoram Weather</span>
           </div>
@@ -70,14 +70,14 @@ export default function KarakoramWeatherWidget() {
                 >
                   <div className="flex items-center justify-between text-xs text-white/65">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#D96846]" /> {w.name}
+                      <MapPin className="w-3 h-3 text-[#E0714F]" /> {w.name}
                     </span>
                     <span>{w.elev}</span>
                   </div>
                   <div className="mt-3 flex items-baseline justify-between">
                     <span className="font-serif text-3xl font-bold text-white">{w.temp}°C</span>
                     <span className="inline-flex items-center gap-1 text-xs text-white/70">
-                      <Wind className="w-3.5 h-3.5 text-[#D96846]" /> {w.wind} km/h
+                      <Wind className="w-3.5 h-3.5 text-[#E0714F]" /> {w.wind} km/h
                     </span>
                   </div>
                 </div>
@@ -88,7 +88,7 @@ export default function KarakoramWeatherWidget() {
 
         {/* Trail & Pass Statuses */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D96846] font-semibold">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold">
             <Check className="w-4 h-4" />
             <span>High Pass &amp; Trail Conditions</span>
           </div>

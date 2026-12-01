@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { teamData } from '../data/treksData';
 
 export default function AboutPage() {
   useEffect(() => {
@@ -10,30 +9,30 @@ export default function AboutPage() {
   }, []);
 
   const stats = [
-    { value: '2,000+', label: 'Trekkers Guided' },
-    { value: '40+', label: 'Countries' },
-    { value: '15 Years', label: 'In Operation' },
-    { value: '0', label: 'Fatalities' },
+    { value: '4.8', label: 'Average Rating' },
+    { value: '80+', label: 'Reviews' },
+    { value: '5+ Yrs', label: 'Experience' },
+    { value: 'GC', label: 'Government Certified' },
   ];
 
   return (
-    <div className="bg-[#FAF6EE]">
+    <div className="bg-[#FCF9F2]">
       {/* Hero */}
-      <section className="relative pt-40 pb-28 lg:pt-48 lg:pb-36 bg-[#131E18] text-white overflow-hidden">
+      <section className="relative pt-40 pb-28 lg:pt-48 lg:pb-36 bg-[#244234] text-white overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=1800&q=85"
           alt="Karakoram ridge at sunrise"
           className="absolute inset-0 w-full h-full object-cover opacity-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#131E18] via-[#131E18]/60 to-[#131E18]/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#244234] via-[#244234]/60 to-[#244234]/50" />
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-10">
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D96846]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#E0714F]">
             Our Heritage · Gilgit-Baltistan
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl font-semibold mt-4 leading-tight">
             Born in the Mountains. <br />
-            <span className="text-[#D96846]">Driven by Adventure.</span>
+            <span className="text-[#E0714F]">Driven by Adventure.</span>
           </h1>
         </div>
       </section>
@@ -48,24 +47,25 @@ export default function AboutPage() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-6 space-y-6"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
               Our Story
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#131E18] leading-snug">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#244234] leading-snug">
               Making the Karakoram accessible with uncompromising mountain safety.
             </h2>
-            <p className="text-base text-[#131E18]/80 leading-relaxed">
-              Founded in 2010 in Gilgit, AscentK2 Treks was born from a simple belief: the
-              Karakoram should be accessible to every adventurer, not just elite mountaineers.
+            <p className="text-base text-[#244234]/80 leading-relaxed">
+              Founded in Gilgit, AscentK2 Treks was born from a simple belief: the Karakoram
+              should be accessible to every adventurer, not just elite mountaineers.
             </p>
-            <p className="text-base text-[#131E18]/80 leading-relaxed">
-              Over 15 years, we&apos;ve guided more than 2,000 trekkers and climbers from 40+
-              countries across the planet&apos;s highest non-polar glacier systems.
+            <p className="text-base text-[#244234]/80 leading-relaxed">
+              Backed by 5+ years of hands-on guiding experience, a 4.8 average rating, and 80+
+              verified trekker reviews, we take pride in delivering safe, authentic journeys across
+              northern Pakistan.
             </p>
-            <p className="text-base text-[#131E18]/80 leading-relaxed">
-              Our experience spans the Baltoro Glacier, K2 Base Camp, and the hidden valleys of
-              Shimshal—combining native Balti and Wakhi mountain wisdom with IFMGA international
-              alpine standards.
+            <p className="text-base text-[#244234]/80 leading-relaxed">
+              Our routes span the Baltoro Glacier, K2 Base Camp, and the hidden valleys of
+              Shimshal—combining native Balti and Wakhi mountain wisdom with Government Certified
+              (DTS) safety and operational standards.
             </p>
           </motion.div>
 
@@ -85,10 +85,10 @@ export default function AboutPage() {
       </section>
 
       {/* By The Numbers */}
-      <section className="bg-[#1B3B2B] text-white py-16 lg:py-20">
+      <section className="bg-[#2F5D46] text-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="text-center mb-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
               By The Numbers
             </span>
           </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className="p-6 border border-white/10 rounded-lg bg-white/5"
               >
-                <div className="font-serif text-4xl sm:text-5xl font-bold text-[#D96846]">
+                <div className="font-serif text-4xl sm:text-5xl font-bold text-[#E0714F]">
                   {stat.value}
                 </div>
                 <div className="mt-2 text-xs sm:text-sm uppercase tracking-widest text-white/80">
@@ -114,64 +114,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet The Team */}
-      <section className="py-20 lg:py-28 max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="max-w-2xl mb-14">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
-            Leadership
-          </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18] mt-3">
-            Meet the Team
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {teamData.map((member, idx) => (
-            <motion.div
-              key={member.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className="bg-white border border-[#E4DCCB] rounded-lg overflow-hidden shadow-sm"
-            >
-              <div className="aspect-[4/4] overflow-hidden bg-[#131E18]">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="p-6">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#D96846]">
-                  {member.credentials}
-                </span>
-                <h3 className="font-serif text-2xl font-semibold text-[#131E18] mt-1">
-                  {member.name}
-                </h3>
-                <p className="text-sm font-medium text-[#1B3B2B] mb-3">{member.role}</p>
-                <p className="text-sm text-[#131E18]/75 leading-relaxed">{member.bio}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
       {/* CTA */}
-      <section className="py-20 bg-[#E4DCCB]/40 border-t border-[#E4DCCB] text-center px-6">
-        <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18]">
+      <section className="py-20 bg-[#EAE3D2]/40 border-t border-[#EAE3D2] text-center px-6">
+        <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#244234]">
           Let&apos;s Plan Your Adventure
         </h2>
-        <p className="mt-3 text-[#131E18]/70 max-w-lg mx-auto">
-          Speak directly with Ahmed, Bilal, or Sana to tailor your Karakoram expedition.
+        <p className="mt-3 text-[#244234]/70 max-w-lg mx-auto">
+          Speak directly with our Gilgit expedition desk to tailor your Karakoram journey.
         </p>
         <div className="mt-8">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-3 bg-[#1B3B2B] hover:bg-[#131E18] text-white font-semibold px-8 py-3.5 rounded-full transition"
+            className="inline-flex items-center gap-3 bg-[#2F5D46] hover:bg-[#244234] text-white font-semibold px-8 py-3.5 rounded-full transition"
           >
             <span>Contact Us</span>
-            <ArrowRight className="w-4 h-4 text-[#D96846]" />
+            <ArrowRight className="w-4 h-4 text-[#E0714F]" />
           </Link>
         </div>
       </section>

@@ -24,11 +24,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF6EE;
+  background: #FCF9F2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D96846;
+  background: #E0714F;
   border-radius: 4px;
 }
 

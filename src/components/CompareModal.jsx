@@ -18,17 +18,17 @@ export default function CompareModal() {
     <>
       {/* Floating Compare Tray */}
       <div
-        className={`fixed left-5 z-40 bg-[#1B3B2B] text-white border border-[#D96846]/60 rounded-full px-4 py-2.5 shadow-2xl flex items-center gap-3 transition-all ${
+        className={`fixed left-5 z-40 bg-[#2F5D46] text-white border border-[#E0714F]/60 rounded-full px-4 py-2.5 shadow-2xl flex items-center gap-3 transition-all ${
           isTrekDetail ? 'bottom-20 sm:bottom-24' : 'bottom-6'
         }`}
       >
-        <ArrowLeftRight className="w-4 h-4 text-[#D96846]" />
+        <ArrowLeftRight className="w-4 h-4 text-[#E0714F]" />
         <span className="text-xs font-semibold">
           Compare ({selectedTreks.length}/3)
         </span>
         <button
           onClick={() => setOpen(true)}
-          className="bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] text-xs font-bold px-3.5 py-1.5 rounded-full transition"
+          className="bg-[#E0714F] hover:bg-[#EC8768] text-[#244234] text-xs font-bold px-3.5 py-1.5 rounded-full transition"
         >
           Compare Now
         </button>
@@ -56,11 +56,11 @@ export default function CompareModal() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#FAF6EE] text-[#131E18] rounded-2xl max-w-5xl w-full max-h-[88vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] shadow-2xl border border-[#E4DCCB] p-6 sm:p-8"
+              className="bg-[#FCF9F2] text-[#244234] rounded-2xl max-w-5xl w-full max-h-[88vh] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] shadow-2xl border border-[#EAE3D2] p-6 sm:p-8"
             >
-              <div className="flex items-center justify-between pb-5 border-b border-[#E4DCCB]">
+              <div className="flex items-center justify-between pb-5 border-b border-[#EAE3D2]">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D96846]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E0714F]">
                     Side-by-Side Matrix
                   </span>
                   <h2 className="font-serif text-2xl sm:text-3xl font-semibold mt-1">
@@ -69,7 +69,7 @@ export default function CompareModal() {
                 </div>
                 <button
                   onClick={() => setOpen(false)}
-                  className="p-2 rounded-full border border-[#E4DCCB] bg-white hover:bg-[#1B3B2B] hover:text-white transition"
+                  className="p-2 rounded-full border border-[#EAE3D2] bg-white hover:bg-[#2F5D46] hover:text-white transition"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -78,14 +78,14 @@ export default function CompareModal() {
               <div className="overflow-x-auto mt-6">
                 <table className="w-full text-left text-sm border-collapse min-w-[600px]">
                   <thead>
-                    <tr className="border-b border-[#E4DCCB]">
-                      <th className="py-4 pr-4 text-xs uppercase tracking-wider text-[#131E18]/60 w-40">
+                    <tr className="border-b border-[#EAE3D2]">
+                      <th className="py-4 pr-4 text-xs uppercase tracking-wider text-[#244234]/60 w-40">
                         Specification
                       </th>
                       {selectedTreks.map((t) => (
                         <th key={t.id} className="py-4 px-4 align-top">
                           <div className="flex items-start justify-between gap-2">
-                            <span className="font-serif text-lg font-semibold text-[#1B3B2B]">
+                            <span className="font-serif text-lg font-semibold text-[#2F5D46]">
                               {t.name}
                             </span>
                             <button
@@ -99,19 +99,19 @@ export default function CompareModal() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4DCCB]/70">
+                  <tbody className="divide-y divide-[#EAE3D2]/70">
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Price
                       </td>
                       {selectedTreks.map((t) => (
-                        <td key={t.id} className="py-3.5 px-4 font-serif text-xl font-bold text-[#1B3B2B]">
+                        <td key={t.id} className="py-3.5 px-4 font-serif text-xl font-bold text-[#2F5D46]">
                           {formatPrice(t.startingPrice)}
                         </td>
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Duration
                       </td>
                       {selectedTreks.map((t) => (
@@ -119,7 +119,7 @@ export default function CompareModal() {
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Difficulty
                       </td>
                       {selectedTreks.map((t) => (
@@ -127,7 +127,7 @@ export default function CompareModal() {
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Max Altitude
                       </td>
                       {selectedTreks.map((t) => (
@@ -135,7 +135,7 @@ export default function CompareModal() {
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Best Season
                       </td>
                       {selectedTreks.map((t) => (
@@ -143,7 +143,7 @@ export default function CompareModal() {
                       ))}
                     </tr>
                     <tr>
-                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#131E18]/60">
+                      <td className="py-3.5 pr-4 font-semibold text-xs uppercase text-[#244234]/60">
                         Technical Gear
                       </td>
                       {selectedTreks.map((t) => (
@@ -163,10 +163,10 @@ export default function CompareModal() {
                           <Link
                             to={`/treks/${t.slug}`}
                             onClick={() => setOpen(false)}
-                            className="inline-flex items-center gap-1.5 bg-[#1B3B2B] text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#131E18] transition"
+                            className="inline-flex items-center gap-1.5 bg-[#2F5D46] text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#244234] transition"
                           >
                             <span>Explore Trek</span>
-                            <ArrowRight className="w-3.5 h-3.5 text-[#D96846]" />
+                            <ArrowRight className="w-3.5 h-3.5 text-[#E0714F]" />
                           </Link>
                         </td>
                       ))}

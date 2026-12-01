@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import { useTreks } from '../context/TreksContext';
 
 const difficultyColors = {
-  Easy: 'bg-[#1B3B2B] text-[#FAF6EE]',
-  Moderate: 'bg-[#284239] text-[#FAF6EE]',
-  Hard: 'bg-[#131E18] text-[#D96846] border border-[#D96846]/40',
-  Extreme: 'bg-[#D96846] text-[#131E18]',
+  Easy: 'bg-[#2F5D46] text-[#FCF9F2]',
+  Moderate: 'bg-[#284239] text-[#FCF9F2]',
+  Hard: 'bg-[#244234] text-[#E0714F] border border-[#E0714F]/40',
+  Extreme: 'bg-[#E0714F] text-[#244234]',
 };
 
 export default function TrekCard({ trek, index = 0 }) {
@@ -21,7 +21,7 @@ export default function TrekCard({ trek, index = 0 }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45, delay: index * 0.06 }}
-      className="group bg-white border border-[#E4DCCB] rounded-lg overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500"
+      className="group bg-white border border-[#EAE3D2] rounded-lg overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-500"
     >
       <div>
         <Link to={`/treks/${trek.slug}`} className="block relative aspect-[4/3] overflow-hidden">
@@ -31,50 +31,50 @@ export default function TrekCard({ trek, index = 0 }) {
             loading="lazy"
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#131E18]/70 via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#244234]/70 via-transparent to-transparent opacity-80" />
 
           <span
             className={`absolute top-4 left-4 text-[11px] uppercase tracking-widest font-semibold px-3 py-1 rounded-sm ${
-              difficultyColors[trek.difficulty] || 'bg-[#131E18] text-white'
+              difficultyColors[trek.difficulty] || 'bg-[#244234] text-white'
             }`}
           >
             {trek.difficulty}
           </span>
 
           {nextDeparture && (
-            <span className="absolute top-4 right-4 bg-[#131E18]/80 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-sm border border-white/15">
+            <span className="absolute top-4 right-4 bg-[#244234]/80 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-sm border border-white/15">
               {nextDeparture.spotsLeft} Spots Left
             </span>
           )}
 
           <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-xs text-white/90">
-            <Mountain className="w-3.5 h-3.5 text-[#D96846] shrink-0" />
+            <Mountain className="w-3.5 h-3.5 text-[#E0714F] shrink-0" />
             <span className="truncate">{trek.maxAltitude}</span>
           </div>
         </Link>
 
         <div className="p-6">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#1B3B2B]/70 uppercase tracking-wider mb-2">
-            <Clock className="w-3.5 h-3.5 text-[#D96846]" />
+          <div className="flex items-center gap-2 text-xs font-medium text-[#2F5D46]/70 uppercase tracking-wider mb-2">
+            <Clock className="w-3.5 h-3.5 text-[#E0714F]" />
             <span>{trek.durationLabel}</span>
             <span>·</span>
             <span className="truncate">{trek.bestSeason}</span>
           </div>
 
           <Link to={`/treks/${trek.slug}`}>
-            <h3 className="font-serif text-2xl font-semibold text-[#131E18] group-hover:text-[#1B3B2B] transition-colors">
+            <h3 className="font-serif text-2xl font-semibold text-[#244234] group-hover:text-[#2F5D46] transition-colors">
               {trek.name}
             </h3>
           </Link>
 
-          <p className="mt-2.5 text-sm text-[#131E18]/70 leading-relaxed line-clamp-2">
+          <p className="mt-2.5 text-sm text-[#244234]/70 leading-relaxed line-clamp-2">
             {trek.tagline}
           </p>
 
           <div className="mt-3 flex items-center justify-between gap-2">
             {nextDeparture && (
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#1B3B2B] bg-[#FAF6EE] px-2.5 py-1 rounded">
-                <Calendar className="w-3 h-3 text-[#D96846]" />
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#2F5D46] bg-[#FCF9F2] px-2.5 py-1 rounded">
+                <Calendar className="w-3 h-3 text-[#E0714F]" />
                 <span>Next: {nextDeparture.dates}</span>
               </div>
             )}
@@ -84,8 +84,8 @@ export default function TrekCard({ trek, index = 0 }) {
               onClick={() => toggleCompare(trek.id)}
               className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded border transition ${
                 isComparing
-                  ? 'bg-[#1B3B2B] text-[#D96846] border-[#1B3B2B]'
-                  : 'bg-white text-[#131E18]/65 border-[#E4DCCB] hover:border-[#1B3B2B]'
+                  ? 'bg-[#2F5D46] text-[#E0714F] border-[#2F5D46]'
+                  : 'bg-white text-[#244234]/65 border-[#EAE3D2] hover:border-[#2F5D46]'
               }`}
             >
               <ArrowLeftRight className="w-3 h-3" />
@@ -95,19 +95,19 @@ export default function TrekCard({ trek, index = 0 }) {
         </div>
       </div>
 
-      <div className="px-6 py-4 bg-[#FAF6EE]/60 border-t border-[#E4DCCB]/70 flex items-center justify-between">
+      <div className="px-6 py-4 bg-[#FCF9F2]/60 border-t border-[#EAE3D2]/70 flex items-center justify-between">
         <div>
-          <span className="block text-[11px] uppercase tracking-wider text-[#131E18]/55">
+          <span className="block text-[11px] uppercase tracking-wider text-[#244234]/55">
             Starting From
           </span>
-          <span className="font-serif text-xl font-semibold text-[#1B3B2B]">
+          <span className="font-serif text-xl font-semibold text-[#2F5D46]">
             {formatPrice(trek.startingPrice)}
           </span>
         </div>
 
         <Link
           to={`/treks/${trek.slug}`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B3B2B] hover:text-[#D96846] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#2F5D46] hover:text-[#E0714F] transition-colors"
         >
           <span>View Details</span>
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

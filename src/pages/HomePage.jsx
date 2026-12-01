@@ -13,7 +13,7 @@ import {
   Maximize2,
   ZoomIn,
 } from 'lucide-react';
-import { expeditionsData, testimonialsData } from '../data/treksData';
+import { expeditionsData } from '../data/treksData';
 import { useTreks } from '../context/TreksContext';
 import TrekCard from '../components/TrekCard';
 import VideoModal from '../components/VideoModal';
@@ -72,7 +72,7 @@ export default function HomePage() {
     treks[index]?.slug ? `/treks/${treks[index].slug}` : '/treks';
 
   const renderExpeditionCard = (exp) => (
-    <div className="group relative bg-[#131E18] border border-white/10 rounded-lg overflow-hidden flex flex-col justify-between h-full">
+    <div className="group relative bg-[#244234] border border-white/10 rounded-lg overflow-hidden flex flex-col justify-between h-full">
       <div>
         <div
           onClick={() => setSelectedExpedition(exp)}
@@ -84,20 +84,20 @@ export default function HomePage() {
             loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#131E18] via-black/20 to-transparent" />
-          <span className="absolute top-4 left-4 bg-[#D96846] text-[#131E18] text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm">
+          <div className="absolute inset-0 bg-gradient-to-t from-[#244234] via-black/20 to-transparent" />
+          <span className="absolute top-4 left-4 bg-[#E0714F] text-[#244234] text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm">
             {exp.tag}
           </span>
         </div>
 
         <div className="p-6">
-          <div className="flex items-center justify-between text-xs text-[#D96846] uppercase tracking-widest font-medium mb-2">
+          <div className="flex items-center justify-between text-xs text-[#E0714F] uppercase tracking-widest font-medium mb-2">
             <span>{exp.duration}</span>
             <span>Elevation {exp.altitude}</span>
           </div>
           <h3
             onClick={() => setSelectedExpedition(exp)}
-            className="font-serif text-2xl font-semibold text-white cursor-pointer hover:text-[#D96846] transition"
+            className="font-serif text-2xl font-semibold text-white cursor-pointer hover:text-[#E0714F] transition"
           >
             {exp.name}
           </h3>
@@ -106,12 +106,12 @@ export default function HomePage() {
       </div>
 
       <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between">
-        <span className="font-serif text-xl font-semibold text-[#D96846]">
+        <span className="font-serif text-xl font-semibold text-[#E0714F]">
           From {formatPrice(exp.startingPrice)}
         </span>
         <button
           onClick={() => setSelectedExpedition(exp)}
-          className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#D96846] transition"
+          className="inline-flex items-center gap-2 text-sm font-medium text-white hover:text-[#E0714F] transition"
         >
           <span>View Expedition Brief</span>
           <ArrowRight className="w-4 h-4" />
@@ -120,37 +120,10 @@ export default function HomePage() {
     </div>
   );
 
-  const renderTestimonialCard = (review) => (
-    <div className="bg-white border border-[#E4DCCB] rounded-lg p-7 sm:p-8 flex flex-col justify-between shadow-sm h-full">
-      <div>
-        <div className="flex items-center gap-1 text-[#D96846] mb-5">
-          {Array.from({ length: review.rating }).map((_, i) => (
-            <Star key={i} className="w-4 h-4 fill-current" />
-          ))}
-        </div>
-        <p className="text-sm sm:text-base text-[#131E18]/80 leading-relaxed italic">
-          &ldquo;{review.text}&rdquo;
-        </p>
-      </div>
-
-      <div className="mt-8 pt-5 border-t border-[#E4DCCB]/60 flex items-center gap-3.5">
-        <div className="w-11 h-11 rounded-full bg-[#1B3B2B] text-[#D96846] font-serif font-semibold flex items-center justify-center shrink-0">
-          {review.initials}
-        </div>
-        <div>
-          <div className="font-semibold text-sm text-[#131E18]">{review.name}</div>
-          <div className="text-xs text-[#131E18]/60">
-            {review.country} · {review.trek}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
-    <div className="bg-[#FAF6EE]">
+    <div className="bg-[#FCF9F2]">
       {/* HERO SECTION */}
-      <section className="relative min-h-screen w-full overflow-hidden bg-[#131E18] flex flex-col justify-between">
+      <section className="relative min-h-screen w-full overflow-hidden bg-[#244234] flex flex-col justify-between">
         <motion.div
           initial={{ scale: 1.08 }}
           animate={{ scale: 1 }}
@@ -162,8 +135,8 @@ export default function HomePage() {
             alt="Karakoram mountains at golden twilight"
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#131E18]/88 via-[#131E18]/50 to-[#131E18]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#131E18]/90 via-transparent to-[#131E18]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#244234]/72 via-[#244234]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#244234]/75 via-transparent to-[#244234]/30" />
         </motion.div>
 
         {/* Floating Hotspots */}
@@ -179,9 +152,9 @@ export default function HomePage() {
             >
               <span className="relative flex h-4 w-4">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-60" />
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-[4px] border-[#1B3B2B]" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-white border-[4px] border-[#2F5D46]" />
               </span>
-              <span className="px-3.5 py-1 rounded-full bg-[#131E18]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#D96846] group-hover:text-[#D96846] transition">
+              <span className="px-3.5 py-1 rounded-full bg-[#244234]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#E0714F] group-hover:text-[#E0714F] transition">
                 K2 Summit · 8,611m
               </span>
             </Link>
@@ -190,20 +163,20 @@ export default function HomePage() {
               to={hotspotLink(1)}
               className="pointer-events-auto absolute top-[49%] left-[58%] flex items-center gap-2 group"
             >
-              <span className="px-3.5 py-1 rounded-full bg-[#131E18]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#D96846] group-hover:text-[#D96846] transition">
+              <span className="px-3.5 py-1 rounded-full bg-[#244234]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#E0714F] group-hover:text-[#E0714F] transition">
                 Concordia &amp; Baltoro
               </span>
-              <span className="inline-flex rounded-full h-3.5 w-3.5 bg-white border-[3px] border-[#1B3B2B]" />
+              <span className="inline-flex rounded-full h-3.5 w-3.5 bg-white border-[3px] border-[#2F5D46]" />
             </Link>
 
             <Link
               to={hotspotLink(2)}
               className="pointer-events-auto absolute top-[62%] left-[47%] flex items-center gap-2 group"
             >
-              <span className="px-3.5 py-1 rounded-full bg-[#131E18]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#D96846] group-hover:text-[#D96846] transition">
+              <span className="px-3.5 py-1 rounded-full bg-[#244234]/65 backdrop-blur-md border border-white/20 text-xs font-medium text-white group-hover:border-[#E0714F] group-hover:text-[#E0714F] transition">
                 High Alpine Basecamps
               </span>
-              <span className="inline-flex rounded-full h-3.5 w-3.5 bg-white border-[3px] border-[#1B3B2B]" />
+              <span className="inline-flex rounded-full h-3.5 w-3.5 bg-white border-[3px] border-[#2F5D46]" />
             </Link>
           </motion.div>
         </div>
@@ -218,8 +191,8 @@ export default function HomePage() {
               className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-white/90 mb-5 flex items-center gap-2.5"
             >
               <span>EXPLORE THE KARAKORAM</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D96846]" />
-              <span className="text-[#D96846]">PAKISTAN</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E0714F]" />
+              <span className="text-[#E0714F]">PAKISTAN</span>
             </motion.p>
 
             <motion.h1
@@ -229,7 +202,7 @@ export default function HomePage() {
               className="font-serif text-4xl sm:text-6xl lg:text-[68px] font-bold text-white leading-[1.05] tracking-tight"
             >
               Conquer the <br />
-              <span className="text-[#D96846]">Roof</span> of the World
+              <span className="text-[#E0714F]">Roof</span> of the World
             </motion.h1>
 
             <motion.p
@@ -249,10 +222,10 @@ export default function HomePage() {
             >
               <Link
                 to="/treks"
-                className="inline-flex items-center gap-3.5 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold text-sm sm:text-base pl-6 pr-2 py-2 rounded-full transition-all duration-300 shadow-xl group hover:-translate-y-0.5"
+                className="inline-flex items-center gap-3.5 bg-[#E0714F] hover:bg-[#EC8768] text-[#244234] font-semibold text-sm sm:text-base pl-6 pr-2 py-2 rounded-full transition-all duration-300 shadow-xl group hover:-translate-y-0.5"
               >
                 <span>Explore Treks</span>
-                <span className="w-9 h-9 rounded-full bg-[#131E18] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                <span className="w-9 h-9 rounded-full bg-[#244234] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                   <ArrowRight className="w-4 h-4" />
                 </span>
               </Link>
@@ -261,7 +234,7 @@ export default function HomePage() {
                 onClick={() => setVideoOpen(true)}
                 className="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-medium text-sm sm:text-base px-6 py-3 rounded-full transition-all duration-300 hover:-translate-y-0.5"
               >
-                <span className="w-6 h-6 rounded-full bg-[#D96846] text-[#131E18] flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#E0714F] text-[#244234] flex items-center justify-center">
                   <Play className="w-3 h-3 fill-current ml-0.5" />
                 </span>
                 <span>Watch Video</span>
@@ -274,37 +247,37 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.34 }}
-              className="bg-[#131E18]/70 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 max-w-2xl"
+              className="bg-[#244234]/70 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4 sm:px-7 sm:py-5 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-6 max-w-2xl"
             >
               <div className="flex items-start gap-2.5 sm:border-r sm:border-white/10 sm:pr-4">
-                <Star className="w-5 h-5 text-[#D96846] shrink-0 mt-0.5 fill-[#D96846]" />
+                <Star className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5 fill-[#E0714F]" />
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-white leading-none">4.9</div>
+                  <div className="text-lg sm:text-xl font-bold text-white leading-none">4.8</div>
                   <div className="text-[11px] text-white/65 mt-1">Average Rating</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5 sm:border-r sm:border-white/10 sm:pr-4">
-                <Award className="w-5 h-5 text-[#D96846] shrink-0 mt-0.5" />
+                <Award className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-white leading-none">200+</div>
+                  <div className="text-lg sm:text-xl font-bold text-white leading-none">80+</div>
                   <div className="text-[11px] text-white/65 mt-1">Reviews</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5 sm:border-r sm:border-white/10 sm:pr-4">
-                <Compass className="w-5 h-5 text-[#D96846] shrink-0 mt-0.5" />
+                <Compass className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-white leading-none">15+ Yrs</div>
+                  <div className="text-lg sm:text-xl font-bold text-white leading-none">5+ Yrs</div>
                   <div className="text-[11px] text-white/65 mt-1">Experience</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-[#D96846] shrink-0 mt-0.5" />
+                <ShieldCheck className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-white leading-none">IFMGA</div>
-                  <div className="text-[11px] text-white/65 mt-1">Certified Guides</div>
+
+                  <div className="text-[11px] text-white/65 mt-1">Government Certified</div>
                 </div>
               </div>
             </motion.div>
@@ -315,7 +288,7 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.38 }}
-                className="hidden sm:block w-full max-w-[290px] bg-[#131E18]/75 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-2xl"
+                className="hidden sm:block w-full max-w-[290px] bg-[#244234]/75 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 shadow-2xl"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -334,19 +307,19 @@ export default function HomePage() {
                         alt={activeHeroTrek.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#131E18]/70 backdrop-blur text-white flex items-center justify-center group-hover:bg-[#D96846] group-hover:text-[#131E18] transition">
+                      <span className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-[#244234]/70 backdrop-blur text-white flex items-center justify-center group-hover:bg-[#E0714F] group-hover:text-[#244234] transition">
                         <Maximize2 className="w-3.5 h-3.5" />
                       </span>
                     </Link>
 
                     <div className="mt-3 px-0.5">
                       <Link to={`/treks/${activeHeroTrek.slug}`}>
-                        <h3 className="font-sans text-base font-semibold text-white hover:text-[#D96846] transition">
+                        <h3 className="font-sans text-base font-semibold text-white hover:text-[#E0714F] transition">
                           {activeHeroTrek.name}
                         </h3>
                       </Link>
                       <p className="flex items-center gap-1.5 text-[11px] text-white/70 mt-1">
-                        <MapPin className="w-3 h-3 text-[#D96846] shrink-0" />
+                        <MapPin className="w-3 h-3 text-[#E0714F] shrink-0" />
                         <span className="truncate">{activeHeroTrek.location}</span>
                       </p>
                       <p className="text-xs text-white/65 mt-2 line-clamp-2 leading-relaxed">
@@ -363,15 +336,14 @@ export default function HomePage() {
                         key={t.id}
                         aria-label={`Preview ${t.name}`}
                         onClick={() => setHeroSlideIndex(idx)}
-                        className={`h-1.5 rounded-full transition-all ${
-                          idx === heroSlideIndex
-                            ? 'w-5 bg-[#D96846]'
+                        className={`h-1.5 rounded-full transition-all ${idx === heroSlideIndex
+                            ? 'w-5 bg-[#E0714F]'
                             : 'w-1.5 bg-white/30 hover:bg-white/60'
-                        }`}
+                          }`}
                       />
                     ))}
                   </div>
-                  <span className="text-[11px] font-semibold text-[#D96846]">
+                  <span className="text-[11px] font-semibold text-[#E0714F]">
                     From {formatPrice(activeHeroTrek.startingPrice)}
                   </span>
                 </div>
@@ -394,19 +366,19 @@ export default function HomePage() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
               Curated Routes
             </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18] mt-3">
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#244234] mt-3">
               Find Your Next Adventure
             </h2>
-            <p className="mt-3 text-base text-[#131E18]/70 max-w-xl">
+            <p className="mt-3 text-base text-[#244234]/70 max-w-xl">
               Handpicked journeys through the world&apos;s most spectacular mountain landscapes.
             </p>
           </div>
           <Link
             to="/treks"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B3B2B] border-b border-[#1B3B2B] pb-1 hover:text-[#D96846] hover:border-[#D96846] transition self-start md:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#2F5D46] border-b border-[#2F5D46] pb-1 hover:text-[#E0714F] hover:border-[#E0714F] transition self-start md:self-auto"
           >
             <span>View All {treks.length} Treks</span>
             <ArrowRight className="w-4 h-4" />
@@ -418,7 +390,7 @@ export default function HomePage() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-[420px] rounded-lg bg-[#E4DCCB]/40 animate-pulse border border-[#E4DCCB]"
+                className="h-[420px] rounded-lg bg-[#EAE3D2]/40 animate-pulse border border-[#EAE3D2]"
               />
             ))}
           </div>
@@ -429,13 +401,13 @@ export default function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white border border-[#E4DCCB] rounded-xl p-12 text-center">
-            <p className="font-serif text-2xl text-[#131E18]">
+          <div className="bg-white border border-[#EAE3D2] rounded-xl p-12 text-center">
+            <p className="font-serif text-2xl text-[#244234]">
               New expeditions are being added soon.
             </p>
             <Link
               to="/contact"
-              className="mt-4 inline-block text-sm font-semibold text-[#1B3B2B] underline"
+              className="mt-4 inline-block text-sm font-semibold text-[#2F5D46] underline"
             >
               Request a Custom Itinerary
             </Link>
@@ -444,7 +416,7 @@ export default function HomePage() {
       </section>
 
       {/* FEATURED EXPEDITIONS (Mobile Peek Slider + Desktop 3-Col Grid) */}
-      <section id="expeditions" className="py-20 lg:py-28 bg-[#1B3B2B] text-white">
+      <section id="expeditions" className="py-20 lg:py-28 bg-[#2F5D46] text-white">
         <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -453,7 +425,7 @@ export default function HomePage() {
             transition={{ duration: 0.5 }}
             className="max-w-2xl mb-10 md:mb-14 px-6 md:px-0"
           >
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
               High-Altitude Mountaineering
             </span>
             <h2 className="font-serif text-3xl sm:text-5xl font-semibold mt-3">
@@ -464,14 +436,12 @@ export default function HomePage() {
             </p>
           </motion.div>
 
-          {/* Mobile Peek Carousel */}
           <MobileCardSlider
             items={expeditionsData}
             darkTheme={true}
             renderItem={(exp) => renderExpeditionCard(exp)}
           />
 
-          {/* Desktop / Tablet Grid */}
           <div className="hidden md:grid md:grid-cols-3 gap-8">
             {expeditionsData.map((exp, idx) => (
               <motion.div
@@ -497,10 +467,10 @@ export default function HomePage() {
           transition={{ duration: 0.5 }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D96846]">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
             The AscentK2 Standard
           </span>
-          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18] mt-3">
+          <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#244234] mt-3">
             Adventure With Confidence
           </h2>
         </motion.div>
@@ -519,84 +489,56 @@ export default function HomePage() {
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
               whileHover={{ y: -4 }}
-              className="bg-white border border-[#E4DCCB] rounded-lg p-8 hover:border-[#D96846] transition-colors shadow-sm"
+              className="bg-white border border-[#EAE3D2] rounded-lg p-8 hover:border-[#E0714F] transition-colors shadow-sm"
             >
-              <div className="w-12 h-12 rounded-full bg-[#1B3B2B] text-[#D96846] flex items-center justify-center mb-6">
+              <div className="w-12 h-12 rounded-full bg-[#2F5D46] text-[#E0714F] flex items-center justify-center mb-6">
                 <item.icon className="w-5 h-5" />
               </div>
-              <h3 className="font-serif text-xl font-semibold text-[#131E18]">{item.title}</h3>
-              <p className="mt-2.5 text-sm text-[#131E18]/70 leading-relaxed">{item.desc}</p>
+              <h3 className="font-serif text-xl font-semibold text-[#244234]">{item.title}</h3>
+              <p className="mt-2.5 text-sm text-[#244234]/70 leading-relaxed">{item.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* TESTIMONIALS (Mobile Peek Slider + Desktop 3-Col Grid) + PHOTO WALL */}
-      <section className="py-20 lg:py-28 bg-[#E4DCCB]/35 border-y border-[#E4DCCB]">
-        <div className="max-w-7xl mx-auto px-0 md:px-6 lg:px-10">
-          <div className="max-w-xl mb-10 md:mb-14 px-6 md:px-0">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1B3B2B]">
-              Expedition Voices
-            </span>
-            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#131E18] mt-3">
-              Stories From the Mountains
-            </h2>
-          </div>
-
-          {/* Mobile Peek Carousel */}
-          <MobileCardSlider
-            items={testimonialsData}
-            darkTheme={false}
-            renderItem={(review) => renderTestimonialCard(review)}
-          />
-
-          {/* Desktop / Tablet Grid */}
-          <div className="hidden md:grid md:grid-cols-3 gap-8">
-            {testimonialsData.map((review, idx) => (
-              <motion.div
-                key={review.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
-              >
-                {renderTestimonialCard(review)}
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Photo Wall */}
-          <div className="mt-16 pt-12 border-t border-[#E4DCCB] px-6 md:px-0">
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#1B3B2B]">
+      {/* EXPEDITION PHOTO GALLERY WALL */}
+      <section className="py-16 lg:py-24 bg-[#EAE3D2]/35 border-y border-[#EAE3D2]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#2F5D46]">
                 Field Dispatches · Recent Expedition Gallery
               </span>
-              <span className="text-xs text-[#131E18]/60">Click to expand</span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#244234] mt-2">
+                Moments Above 5,000 Meters
+              </h2>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {expeditionWallPhotos.map((photo, idx) => (
-                <button
-                  key={photo.caption}
-                  type="button"
-                  onClick={() => setWallLightboxIdx(idx)}
-                  className="group relative aspect-[4/3] rounded-lg overflow-hidden text-left shadow-sm"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                    <ZoomIn className="w-4 h-4" />
-                  </span>
-                  <span className="absolute bottom-3 left-3 right-3 text-xs font-medium text-white">
-                    {photo.caption}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <span className="text-xs text-[#244234]/60">Click any photo to expand</span>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {expeditionWallPhotos.map((photo, idx) => (
+              <button
+                key={photo.caption}
+                type="button"
+                onClick={() => setWallLightboxIdx(idx)}
+                className="group relative aspect-[4/3] rounded-lg overflow-hidden text-left shadow-sm"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                  <ZoomIn className="w-4 h-4" />
+                </span>
+                <span className="absolute bottom-3 left-3 right-3 text-xs font-medium text-white">
+                  {photo.caption}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -608,7 +550,7 @@ export default function HomePage() {
           alt="Dramatic Karakoram horizon"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#131E18]/75" />
+        <div className="absolute inset-0 bg-[#244234]/75" />
 
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -617,7 +559,7 @@ export default function HomePage() {
           transition={{ duration: 0.6 }}
           className="relative z-10 max-w-3xl mx-auto px-6 text-center text-white"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D96846]">
+          <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#E0714F]">
             Bespoke Expedition Planning
           </span>
           <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold mt-4 leading-tight">
@@ -629,10 +571,10 @@ export default function HomePage() {
           <div className="mt-9">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-3.5 bg-[#D96846] hover:bg-[#E57D5D] text-[#131E18] font-semibold text-base pl-7 pr-2.5 py-2.5 rounded-full transition-all shadow-2xl group"
+              className="inline-flex items-center gap-3.5 bg-[#E0714F] hover:bg-[#EC8768] text-[#244234] font-semibold text-base pl-7 pr-2.5 py-2.5 rounded-full transition-all shadow-2xl group"
             >
               <span>Get a Free Itinerary</span>
-              <span className="w-9 h-9 rounded-full bg-[#131E18] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+              <span className="w-9 h-9 rounded-full bg-[#244234] text-white flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight className="w-4 h-4" />
               </span>
             </Link>
