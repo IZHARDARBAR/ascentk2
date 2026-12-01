@@ -39,7 +39,7 @@ export default function App() {
     <TreksProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#FCF9F2] text-[#244234]">
+        <div className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#2C4A3B]">
           <Navbar />
           <main className="flex-1">
             <AnimatedRoutes />

@@ -58,41 +58,41 @@ export default function AllTreksPage() {
   }, [treks, activeFilter, searchQuery, sortBy]);
 
   return (
-    <div className="bg-[#FCF9F2] min-h-screen pt-28 pb-24">
+    <div className="bg-[#FFFDF8] min-h-screen pt-28 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header + Search + Sort */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E87A56]">
               Karakoram &amp; Himalayan Routes
             </span>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#244234] mt-3">
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#2C4A3B] mt-3">
               Explore Our Treks
             </h1>
-            <p className="mt-3 text-base text-[#244234]/70">
+            <p className="mt-3 text-base text-[#2C4A3B]/70">
               {treks.length} guided adventures across Gilgit-Baltistan.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
             <div className="relative w-full sm:w-64">
-              <Search className="w-4 h-4 text-[#244234]/50 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#2C4A3B]/50 absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search treks or valleys..."
-                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#EAE3D2] rounded-full text-sm focus:outline-none focus:border-[#2F5D46]"
+                className="w-full pl-11 pr-4 py-2.5 bg-white border border-[#EAE3D2] rounded-full text-sm focus:outline-none focus:border-[#3B6E54]"
               />
             </div>
 
             <div className="relative flex items-center bg-white border border-[#EAE3D2] rounded-full px-4 py-2.5 text-sm">
-              <ArrowUpDown className="w-4 h-4 text-[#E0714F] mr-2 shrink-0" />
+              <ArrowUpDown className="w-4 h-4 text-[#E87A56] mr-2 shrink-0" />
               <select
                 aria-label="Sort treks"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="bg-transparent font-medium text-[#244234] focus:outline-none cursor-pointer pr-2"
+                className="bg-transparent font-medium text-[#2C4A3B] focus:outline-none cursor-pointer pr-2"
               >
                 <option value="featured">Sort: Featured</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -115,21 +115,21 @@ export default function AllTreksPage() {
                 className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                   active
                     ? 'text-white'
-                    : 'bg-white text-[#244234]/80 border border-[#EAE3D2] hover:border-[#2F5D46]'
+                    : 'bg-white text-[#2C4A3B]/80 border border-[#EAE3D2] hover:border-[#3B6E54]'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="activeTrekFilterPill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 bg-[#2F5D46] rounded-full"
+                    className="absolute inset-0 bg-[#3B6E54] rounded-full"
                   />
                 )}
                 <span className="relative z-10">{option}</span>
               </button>
             );
           })}
-          <span className="ml-auto text-xs font-medium text-[#244234]/60">
+          <span className="ml-auto text-xs font-medium text-[#2C4A3B]/60">
             Showing {filteredAndSortedTreks.length}{' '}
             {filteredAndSortedTreks.length === 1 ? 'trek' : 'treks'}
           </span>
@@ -159,13 +159,13 @@ export default function AllTreksPage() {
           </motion.div>
         ) : (
           <div className="text-center py-20 bg-white border border-[#EAE3D2] rounded-lg">
-            <p className="font-serif text-2xl text-[#244234]">No treks match this filter.</p>
+            <p className="font-serif text-2xl text-[#2C4A3B]">No treks match this filter.</p>
             <button
               onClick={() => {
                 setActiveFilter('All');
                 setSearchQuery('');
               }}
-              className="mt-4 text-sm font-semibold text-[#2F5D46] underline"
+              className="mt-4 text-sm font-semibold text-[#3B6E54] underline"
             >
               Reset Filters
             </button>

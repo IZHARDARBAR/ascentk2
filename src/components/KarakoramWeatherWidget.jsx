@@ -47,48 +47,49 @@ export default function KarakoramWeatherWidget() {
   }, []);
 
   const badgeStyle = (status) => {
-    if (status === 'Open') return 'bg-[#2F5D46] text-[#E0714F]';
-    if (status === 'Caution') return 'bg-[#E0714F] text-[#244234]';
-    return 'bg-red-700 text-white';
+    if (status === 'Open') return 'bg-[#3B6E54] text-white';
+    if (status === 'Caution') return 'bg-[#E87A56] text-[#2C4A3B]';
+    return 'bg-red-600 text-white';
   };
 
   return (
-    <section className="py-12 bg-[#244234] text-white border-y border-white/10">
+    <section className="py-12 bg-white text-[#2C4A3B] border-b border-[#EAE3D2]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Live Weather */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E87A56] font-semibold">
             <Sun className="w-4 h-4" />
             <span>Live Karakoram Weather</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {(weatherList.length > 0 ? weatherList : LOCATIONS.map((l) => ({ ...l, temp: '--', wind: '--' }))).map(
-              (w) => (
-                <div
-                  key={w.name}
-                  className="bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col justify-between"
-                >
-                  <div className="flex items-center justify-between text-xs text-white/65">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#E0714F]" /> {w.name}
-                    </span>
-                    <span>{w.elev}</span>
-                  </div>
-                  <div className="mt-3 flex items-baseline justify-between">
-                    <span className="font-serif text-3xl font-bold text-white">{w.temp}°C</span>
-                    <span className="inline-flex items-center gap-1 text-xs text-white/70">
-                      <Wind className="w-3.5 h-3.5 text-[#E0714F]" /> {w.wind} km/h
-                    </span>
-                  </div>
+            {(weatherList.length > 0
+              ? weatherList
+              : LOCATIONS.map((l) => ({ ...l, temp: '--', wind: '--' }))
+            ).map((w) => (
+              <div
+                key={w.name}
+                className="bg-[#FFFDF8] border border-[#EAE3D2] rounded-xl p-4 flex flex-col justify-between shadow-sm"
+              >
+                <div className="flex items-center justify-between text-xs text-[#2C4A3B]/70">
+                  <span className="inline-flex items-center gap-1 font-medium">
+                    <MapPin className="w-3 h-3 text-[#E87A56]" /> {w.name}
+                  </span>
+                  <span>{w.elev}</span>
                 </div>
-              )
-            )}
+                <div className="mt-3 flex items-baseline justify-between">
+                  <span className="font-serif text-3xl font-bold text-[#2C4A3B]">{w.temp}°C</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-[#2C4A3B]/70">
+                    <Wind className="w-3.5 h-3.5 text-[#E87A56]" /> {w.wind} km/h
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Trail & Pass Statuses */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E87A56] font-semibold">
             <Check className="w-4 h-4" />
             <span>High Pass &amp; Trail Conditions</span>
           </div>
@@ -96,11 +97,11 @@ export default function KarakoramWeatherWidget() {
             {trailStatuses.map((item) => (
               <div
                 key={item.id}
-                className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+                className="bg-[#FFFDF8] border border-[#EAE3D2] rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm"
               >
                 <div>
-                  <div className="text-sm font-semibold text-white">{item.name}</div>
-                  <div className="text-[11px] text-white/60">{item.note}</div>
+                  <div className="text-sm font-semibold text-[#2C4A3B]">{item.name}</div>
+                  <div className="text-[11px] text-[#2C4A3B]/65">{item.note}</div>
                 </div>
                 <span
                   className={`px-2.5 py-1 rounded-sm text-[10px] font-bold uppercase tracking-wider shrink-0 ${badgeStyle(

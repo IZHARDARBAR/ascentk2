@@ -17,7 +17,7 @@ export default function VideoModal({ open, onClose }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[#244234] border border-white/15 rounded-xl overflow-hidden shadow-2xl"
+            className="relative w-full max-w-4xl bg-[#2C4A3B] border border-white/15 rounded-xl overflow-hidden shadow-2xl"
           >
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
               <span className="text-sm font-medium text-white/90">
@@ -26,7 +26,7 @@ export default function VideoModal({ open, onClose }) {
               <button
                 onClick={onClose}
                 aria-label="Close video"
-                className="p-1.5 rounded-full bg-white/10 text-white hover:bg-[#E0714F] hover:text-[#244234] transition"
+                className="p-1.5 rounded-full bg-white/10 text-white hover:bg-[#E87A56] hover:text-[#2C4A3B] transition"
               >
                 <X className="w-4 h-4" />
               </button>

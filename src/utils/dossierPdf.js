@@ -9,7 +9,7 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
     .map(
       (d) => `
       <tr>
-        <td style="padding:10px;border-bottom:1px solid #EAE3D2;font-weight:600;color:#2F5D46;">Day ${d.day}</td>
+        <td style="padding:10px;border-bottom:1px solid #EAE3D2;font-weight:600;color:#3B6E54;">Day ${d.day}</td>
         <td style="padding:10px;border-bottom:1px solid #EAE3D2;font-weight:600;">${d.route}</td>
         <td style="padding:10px;border-bottom:1px solid #EAE3D2;">${d.elevation}</td>
         <td style="padding:10px;border-bottom:1px solid #EAE3D2;">${d.accommodation}</td>
@@ -25,7 +25,7 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
     .map(
       (cat) => `
       <div style="margin-bottom:12px;">
-        <div style="font-weight:700;color:#2F5D46;margin-bottom:4px;">${cat.category}</div>
+        <div style="font-weight:700;color:#3B6E54;margin-bottom:4px;">${cat.category}</div>
         <div style="font-size:12px;color:#333;">${cat.items.join(' · ')}</div>
       </div>`
     )
@@ -37,23 +37,23 @@ export function openBrandedDossierPDF(trek, formattedStartingPrice, sortedItiner
       <head>
         <title>${trek.name} — AscentK2 Treks Dossier</title>
         <style>
-          body { font-family: Arial, sans-serif; color: #244234; margin: 0; padding: 32px; background: #fff; }
-          .header { background: #2F5D46; color: #fff; padding: 28px; border-radius: 8px; margin-bottom: 24px; }
-          .gold { color: #E0714F; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+          body { font-family: Arial, sans-serif; color: #2C4A3B; margin: 0; padding: 32px; background: #fff; }
+          .header { background: #3B6E54; color: #fff; padding: 28px; border-radius: 8px; margin-bottom: 24px; }
+          .gold { color: #E87A56; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
           h1 { margin: 8px 0 6px; font-size: 28px; }
           .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-          .stat-box { background: #FCF9F2; border: 1px solid #EAE3D2; padding: 12px; border-radius: 6px; }
+          .stat-box { background: #FFFDF8; border: 1px solid #EAE3D2; padding: 12px; border-radius: 6px; }
           .stat-label { font-size: 10px; text-transform: uppercase; color: #666; }
-          .stat-val { font-size: 14px; font-weight: 700; margin-top: 4px; color: #2F5D46; }
-          h2 { font-size: 18px; color: #2F5D46; border-bottom: 2px solid #E0714F; padding-bottom: 6px; margin-top: 26px; }
+          .stat-val { font-size: 14px; font-weight: 700; margin-top: 4px; color: #3B6E54; }
+          h2 { font-size: 18px; color: #3B6E54; border-bottom: 2px solid #E87A56; padding-bottom: 6px; margin-top: 26px; }
           table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-          th { background: #244234; color: #E0714F; text-align: left; padding: 10px; font-size: 11px; text-transform: uppercase; }
+          th { background: #2C4A3B; color: #E87A56; text-align: left; padding: 10px; font-size: 11px; text-transform: uppercase; }
           @media print { body { padding: 12px; } .no-print { display: none; } }
         </style>
       </head>
       <body>
         <div class="no-print" style="text-align:right;margin-bottom:14px;">
-          <button onclick="window.print()" style="background:#2F5D46;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;">
+          <button onclick="window.print()" style="background:#3B6E54;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-weight:bold;">
             Save as PDF / Print Brochure
           </button>
         </div>

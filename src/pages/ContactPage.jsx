@@ -96,16 +96,16 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="bg-[#FCF9F2] pt-32 pb-24">
+    <div className="bg-[#FFFDF8] pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl mb-14">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E0714F]">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E87A56]">
             Direct Dispatch · Gilgit-Baltistan
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#244234] mt-3">
+          <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#2C4A3B] mt-3">
             Let&apos;s Start Planning Your Adventure
           </h1>
-          <p className="mt-3 text-base text-[#244234]/75">
+          <p className="mt-3 text-base text-[#2C4A3B]/75">
             Tell us what you&apos;re looking for. Our team will respond within 24 hours.
           </p>
         </div>
@@ -114,20 +114,20 @@ export default function ContactPage() {
           <div className="lg:col-span-7 bg-white border border-[#EAE3D2] rounded-xl p-8 sm:p-10 shadow-sm">
             {validatedData ? (
               <div className="space-y-6 py-4">
-                <div className="flex items-start gap-3 text-[#2F5D46]">
-                  <CheckCircle2 className="w-7 h-7 text-[#2F5D46] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 text-[#3B6E54]">
+                  <CheckCircle2 className="w-7 h-7 text-[#3B6E54] shrink-0 mt-0.5" />
                   <div>
                     <h2 className="font-serif text-2xl font-semibold">
                       Inquiry Received!
                     </h2>
-                    <p className="text-sm text-[#244234]/75 mt-1">
+                    <p className="text-sm text-[#2C4A3B]/75 mt-1">
                       Thank you, {validatedData.fullName}. Our Gilgit operations desk has received
                       your inquiry and will reply within 24 hours.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-[#FCF9F2] border border-[#EAE3D2] rounded-lg p-5 text-sm space-y-2">
+                <div className="bg-[#FFFDF8] border border-[#EAE3D2] rounded-lg p-5 text-sm space-y-2">
                   <p><strong>Expedition:</strong> {validatedData.interestedIn}</p>
                   <p><strong>Email:</strong> {validatedData.email}</p>
                   <p><strong>Phone/WhatsApp:</strong> {validatedData.phone}</p>
@@ -139,7 +139,7 @@ export default function ContactPage() {
                     href={buildWhatsAppLink(validatedData)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#E0714F] text-[#244234] font-semibold px-6 py-3 rounded-full text-sm hover:bg-[#EC8768] transition"
+                    className="inline-flex items-center gap-2 bg-[#E87A56] text-[#2C4A3B] font-semibold px-6 py-3 rounded-full text-sm hover:bg-[#F29172] transition"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Need Faster Reply? Chat on WhatsApp</span>
@@ -149,7 +149,7 @@ export default function ContactPage() {
                       setValidatedData(null);
                       setForm({ ...form, message: '' });
                     }}
-                    className="text-sm font-medium text-[#244234]/70 underline px-3"
+                    className="text-sm font-medium text-[#2C4A3B]/70 underline px-3"
                   >
                     Send Another Message
                   </button>
@@ -159,7 +159,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#244234] mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#2C4A3B] mb-2">
                       Full Name *
                     </label>
                     <input
@@ -167,7 +167,7 @@ export default function ContactPage() {
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                       placeholder="e.g. Liam Carter"
-                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FCF9F2]/50 focus:outline-none focus:ring-2 focus:ring-[#2F5D46] ${
+                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FFFDF8]/50 focus:outline-none focus:ring-2 focus:ring-[#3B6E54] ${
                         errors.fullName ? 'border-red-500' : 'border-[#EAE3D2]'
                       }`}
                     />
@@ -179,7 +179,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#244234] mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#2C4A3B] mb-2">
                       Email Address *
                     </label>
                     <input
@@ -187,7 +187,7 @@ export default function ContactPage() {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="you@example.com"
-                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FCF9F2]/50 focus:outline-none focus:ring-2 focus:ring-[#2F5D46] ${
+                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FFFDF8]/50 focus:outline-none focus:ring-2 focus:ring-[#3B6E54] ${
                         errors.email ? 'border-red-500' : 'border-[#EAE3D2]'
                       }`}
                     />
@@ -201,7 +201,7 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#244234] mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#2C4A3B] mb-2">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -209,7 +209,7 @@ export default function ContactPage() {
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+44 7700 900077"
-                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FCF9F2]/50 focus:outline-none focus:ring-2 focus:ring-[#2F5D46] ${
+                      className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FFFDF8]/50 focus:outline-none focus:ring-2 focus:ring-[#3B6E54] ${
                         errors.phone ? 'border-red-500' : 'border-[#EAE3D2]'
                       }`}
                     />
@@ -221,13 +221,13 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#244234] mb-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#2C4A3B] mb-2">
                       Interested In
                     </label>
                     <select
                       value={form.interestedIn}
                       onChange={(e) => setForm({ ...form, interestedIn: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-[#EAE3D2] text-sm bg-[#FCF9F2]/50 focus:outline-none focus:ring-2 focus:ring-[#2F5D46]"
+                      className="w-full px-4 py-3 rounded-lg border border-[#EAE3D2] text-sm bg-[#FFFDF8]/50 focus:outline-none focus:ring-2 focus:ring-[#3B6E54]"
                     >
                       {interestedOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -239,7 +239,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#244234] mb-2">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#2C4A3B] mb-2">
                     Message *
                   </label>
                   <textarea
@@ -247,7 +247,7 @@ export default function ContactPage() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Share your preferred travel dates, group size, and trekking experience..."
-                    className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FCF9F2]/50 focus:outline-none focus:ring-2 focus:ring-[#2F5D46] ${
+                    className={`w-full px-4 py-3 rounded-lg border text-sm bg-[#FFFDF8]/50 focus:outline-none focus:ring-2 focus:ring-[#3B6E54] ${
                       errors.message ? 'border-red-500' : 'border-[#EAE3D2]'
                     }`}
                   />
@@ -265,19 +265,19 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-3 bg-[#2F5D46] hover:bg-[#244234] disabled:opacity-60 text-white font-semibold px-8 py-3.5 rounded-full transition shadow-md"
+                  className="inline-flex items-center gap-3 bg-[#3B6E54] hover:bg-[#2C4A3B] disabled:opacity-60 text-white font-semibold px-8 py-3.5 rounded-full transition shadow-md"
                 >
                   <span>{submitting ? 'Sending...' : 'Send Message'}</span>
-                  <Send className="w-4 h-4 text-[#E0714F]" />
+                  <Send className="w-4 h-4 text-[#E87A56]" />
                 </button>
               </form>
             )}
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#2F5D46] text-white rounded-xl p-8 space-y-6">
+            <div className="bg-[#3B6E54] text-white rounded-xl p-8 space-y-6">
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-[#E0714F]">
+                <h2 className="font-serif text-2xl font-semibold text-[#E87A56]">
                   Skardu Operations Headquarters
                 </h2>
                 <p className="text-xs text-white/70 mt-1">
@@ -287,47 +287,47 @@ export default function ContactPage() {
 
               <ul className="space-y-5 text-sm text-white/85">
                 <li className="flex items-start gap-3.5">
-                  <MapPin className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold text-white">Office</div>
                     <div>Sadpara Road, Skardu, Gilgit-Baltistan, Pakistan.</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Phone className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold text-white">Phone</div>
                     <div>+92-325-1659599 / +92-344-5501739</div>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <MessageCircle className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
+                  <MessageCircle className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold text-white">WhatsApp</div>
                     <a
                       href="https://wa.me/923251659599"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#E0714F] hover:underline"
+                      className="text-[#E87A56] hover:underline"
                     >
                       +92-325-1659599 (Chat on WhatsApp)
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Mail className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold text-white">Email</div>
                     <a
                       href="mailto:ascentk2treksexpedition@gmail.com"
-                      className="hover:text-[#E0714F] transition break-all"
+                      className="hover:text-[#E87A56] transition break-all"
                     >
                       ascentk2treksexpedition@gmail.com
                     </a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3.5">
-                  <Clock className="w-5 h-5 text-[#E0714F] shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                   <div>
                     <div className="font-semibold text-white">Hours</div>
                     <div>Mon–Sat, 9 AM – 6 PM (PKT)</div>
@@ -338,10 +338,10 @@ export default function ContactPage() {
 
             <div className="bg-white border border-[#EAE3D2] rounded-xl overflow-hidden shadow-sm">
               <div className="px-5 py-3 border-b border-[#EAE3D2] flex items-center justify-between">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2F5D46]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#3B6E54]">
                   Skardu Base Location
                 </span>
-                <span className="text-[11px] text-[#244234]/55">35.2971° N, 75.6333° E</span>
+                <span className="text-[11px] text-[#2C4A3B]/55">35.2971° N, 75.6333° E</span>
               </div>
               <iframe
                 title="Sadpara Road Skardu Map"

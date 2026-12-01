@@ -7,7 +7,7 @@ export default function Footer() {
   const topTreks = treks.slice(0, 4);
 
   return (
-    <footer className="bg-[#244234] text-white border-t border-white/10">
+    <footer className="bg-[#2C4A3B] text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
           {/* Brand */}
@@ -22,13 +22,13 @@ export default function Footer() {
                 />
                 <path
                   d="M10.5 16.5L14 14L17 17.5"
-                  stroke="#E0714F"
+                  stroke="#E87A56"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
               </svg>
               <span className="font-serif text-xl font-semibold tracking-tight">
-                AscentK2 <span className="text-[#E0714F]">Treks</span>
+                AscentK2 <span className="text-[#E87A56]">Treks</span>
               </span>
             </Link>
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
@@ -42,7 +42,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E0714F] hover:border-[#E0714F] transition"
+                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E87A56] hover:border-[#E87A56] transition"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
@@ -56,7 +56,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E0714F] hover:border-[#E0714F] transition"
+                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E87A56] hover:border-[#E87A56] transition"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
@@ -68,7 +68,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="YouTube"
-                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E0714F] hover:border-[#E0714F] transition"
+                className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white/75 hover:text-[#E87A56] hover:border-[#E87A56] transition"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
@@ -80,19 +80,19 @@ export default function Footer() {
 
           {/* Dynamic Signature Treks */}
           <div className="lg:col-span-3">
-            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold mb-5">
+            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E87A56] font-semibold mb-5">
               Signature Treks
             </h4>
             <ul className="space-y-3 text-sm text-white/75">
               {topTreks.map((t) => (
                 <li key={t.id}>
-                  <Link to={`/treks/${t.slug}`} className="hover:text-[#E0714F] transition">
+                  <Link to={`/treks/${t.slug}`} className="hover:text-[#E87A56] transition">
                     {t.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link to="/treks" className="inline-flex items-center gap-1 text-[#E0714F] pt-1">
+                <Link to="/treks" className="inline-flex items-center gap-1 text-[#E87A56] pt-1">
                   All Treks <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
@@ -101,27 +101,27 @@ export default function Footer() {
 
           {/* Expeditions */}
           <div className="lg:col-span-2">
-            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold mb-5">
+            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E87A56] font-semibold mb-5">
               Expeditions
             </h4>
             <ul className="space-y-3 text-sm text-white/75">
               <li>
-                <Link to="/contact?interest=K2%20Expedition" className="hover:text-[#E0714F] transition">
+                <Link to="/contact?interest=K2%20Expedition" className="hover:text-[#E87A56] transition">
                   K2 (8,611m)
                 </Link>
               </li>
               <li>
-                <Link to="/contact?interest=Broad%20Peak%20Expedition" className="hover:text-[#E0714F] transition">
+                <Link to="/contact?interest=Broad%20Peak%20Expedition" className="hover:text-[#E87A56] transition">
                   Broad Peak (8,051m)
                 </Link>
               </li>
               <li>
-                <Link to="/journal" className="hover:text-[#E0714F] transition">
+                <Link to="/journal" className="hover:text-[#E87A56] transition">
                   Expedition Journal
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#E0714F] transition">
+                <Link to="/about" className="hover:text-[#E87A56] transition">
                   About Us &amp; Safety
                 </Link>
               </li>
@@ -130,23 +130,23 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E0714F] font-semibold mb-5">
+            <h4 className="font-sans text-xs uppercase tracking-[0.2em] text-[#E87A56] font-semibold mb-5">
               Base Office
             </h4>
             <ul className="space-y-4 text-sm text-white/75">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#E0714F] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#E87A56] shrink-0 mt-0.5" />
                 <span>Sadpara Road, Skardu, Gilgit-Baltistan, Pakistan</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-[#E0714F] shrink-0" />
+                <Phone className="w-4 h-4 text-[#E87A56] shrink-0" />
                 <span>+92-325-1659599 / +92-344-5501739</span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-[#E0714F] shrink-0" />
+                <Mail className="w-4 h-4 text-[#E87A56] shrink-0" />
                 <a
                   href="mailto:ascentk2treksexpedition@gmail.com"
-                  className="hover:text-[#E0714F] transition break-all"
+                  className="hover:text-[#E87A56] transition break-all"
                 >
                   ascentk2treksexpedition@gmail.com
                 </a>
