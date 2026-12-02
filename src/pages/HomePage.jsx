@@ -292,7 +292,7 @@ export default function HomePage() {
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="w-5 h-5 text-[#E87A56] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-white leading-none">DTS</div>
+                  <div className="text-lg sm:text-xl font-bold text-white leading-none">GOVT.</div>
                   <div className="text-[11px] text-white/75 mt-1">Government Certified</div>
                 </div>
               </div>
@@ -528,7 +528,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[
-            { icon: Award, title: 'Certified Guides', desc: 'DTS Government Certified mountain guides.' },
+            { icon: Award, title: 'Certified Guides', desc: ' Government Certified mountain guides.' },
             { icon: ShieldCheck, title: 'Safety First', desc: 'Full evacuation planning and medical support.' },
             { icon: Compass, title: 'Local Expertise', desc: 'Born and raised in Gilgit-Baltistan.' },
             { icon: Wallet, title: 'Transparent Pricing', desc: 'No hidden costs. All-inclusive packages.' },
