@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 import { useTreks } from '../context/TreksContext';
 
 const difficultyColors = {
-  Easy: 'bg-[#3B6E54] text-[#FFFDF8]',
-  Moderate: 'bg-[#284239] text-[#FFFDF8]',
-  Hard: 'bg-[#2C4A3B] text-[#E87A56] border border-[#E87A56]/40',
+  Easy: 'bg-[#3B6E54] text-white',
+  Moderate: 'bg-[#4D8568] text-white',
+  Hard: 'bg-[#2C4A3B] text-[#E87A56] border border-[#E87A56]/50',
   Extreme: 'bg-[#E87A56] text-[#2C4A3B]',
 };
 
@@ -14,6 +14,7 @@ export default function TrekCard({ trek, index = 0 }) {
   const { formatPrice, compareIds, toggleCompare } = useTreks();
   const nextDeparture = trek.departures?.[0];
   const isComparing = compareIds.includes(trek.id);
+  const categoryLabel = trek.category || 'Trek';
 
   return (
     <motion.article
@@ -42,21 +43,23 @@ export default function TrekCard({ trek, index = 0 }) {
           </span>
 
           {nextDeparture && (
-            <span className="absolute top-4 right-4 bg-[#2C4A3B]/80 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-sm border border-white/15">
+            <span className="absolute top-4 right-4 bg-[#2C4A3B]/85 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-sm border border-white/15">
               {nextDeparture.spotsLeft} Spots Left
             </span>
           )}
 
-          <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-xs text-white/90">
+          <div className="absolute bottom-3.5 left-4 right-4 flex items-center gap-1.5 text-xs text-white/95">
             <Mountain className="w-3.5 h-3.5 text-[#E87A56] shrink-0" />
             <span className="truncate">{trek.maxAltitude}</span>
           </div>
         </Link>
 
         <div className="p-6">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#3B6E54]/70 uppercase tracking-wider mb-2">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#3B6E54]/80 uppercase tracking-wider mb-2">
             <Clock className="w-3.5 h-3.5 text-[#E87A56]" />
             <span>{trek.durationLabel}</span>
+            <span>·</span>
+            <span className="text-[#E87A56] font-semibold">{categoryLabel}</span>
             <span>·</span>
             <span className="truncate">{trek.bestSeason}</span>
           </div>
@@ -67,13 +70,13 @@ export default function TrekCard({ trek, index = 0 }) {
             </h3>
           </Link>
 
-          <p className="mt-2.5 text-sm text-[#2C4A3B]/70 leading-relaxed line-clamp-2">
+          <p className="mt-2.5 text-sm text-[#2C4A3B]/75 leading-relaxed line-clamp-2">
             {trek.tagline}
           </p>
 
           <div className="mt-3 flex items-center justify-between gap-2">
             {nextDeparture && (
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#3B6E54] bg-[#FFFDF8] px-2.5 py-1 rounded">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#3B6E54] bg-[#FFFDF8] border border-[#EAE3D2] px-2.5 py-1 rounded">
                 <Calendar className="w-3 h-3 text-[#E87A56]" />
                 <span>Next: {nextDeparture.dates}</span>
               </div>
@@ -84,8 +87,8 @@ export default function TrekCard({ trek, index = 0 }) {
               onClick={() => toggleCompare(trek.id)}
               className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded border transition ${
                 isComparing
-                  ? 'bg-[#3B6E54] text-[#E87A56] border-[#3B6E54]'
-                  : 'bg-white text-[#2C4A3B]/65 border-[#EAE3D2] hover:border-[#3B6E54]'
+                  ? 'bg-[#3B6E54] text-white border-[#3B6E54]'
+                  : 'bg-white text-[#2C4A3B]/70 border-[#EAE3D2] hover:border-[#3B6E54]'
               }`}
             >
               <ArrowLeftRight className="w-3 h-3" />
@@ -95,9 +98,9 @@ export default function TrekCard({ trek, index = 0 }) {
         </div>
       </div>
 
-      <div className="px-6 py-4 bg-[#FFFDF8]/60 border-t border-[#EAE3D2]/70 flex items-center justify-between">
+      <div className="px-6 py-4 bg-[#FFFDF8] border-t border-[#EAE3D2] flex items-center justify-between">
         <div>
-          <span className="block text-[11px] uppercase tracking-wider text-[#2C4A3B]/55">
+          <span className="block text-[11px] uppercase tracking-wider text-[#2C4A3B]/60">
             Starting From
           </span>
           <span className="font-serif text-xl font-semibold text-[#3B6E54]">

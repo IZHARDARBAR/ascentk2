@@ -26,6 +26,7 @@ import { isFirebaseConfigured } from '../firebase/config';
 const emptyTrekTemplate = {
   name: '',
   slug: '',
+  category: 'Trek',
   tagline: '',
   durationDays: 10,
   durationLabel: '10 Days',
@@ -169,6 +170,7 @@ export default function AdminPage() {
     setEditingArticle(null);
     setIsCreatingTrek(false);
     const cloned = JSON.parse(JSON.stringify(trek));
+    if (!cloned.category) cloned.category = 'Trek';
     if (!cloned.departures) cloned.departures = [];
     if (!cloned.gallery) cloned.gallery = ['', ''];
     if (!cloned.overview) cloned.overview = [''];
@@ -185,6 +187,7 @@ export default function AdminPage() {
 
     const cleanTrek = {
       ...editingTrek,
+      category: editingTrek.category || 'Trek',
       durationDays: Number(editingTrek.durationDays) || 1,
       durationLabel: `${Number(editingTrek.durationDays) || 1} Days`,
       startingPrice: Number(editingTrek.startingPrice) || 0,
@@ -572,6 +575,7 @@ export default function AdminPage() {
                   <thead className="bg-[#3B6E54] text-white text-xs uppercase tracking-wider">
                     <tr>
                       <th className="px-6 py-4">Trek Name</th>
+                      <th className="px-6 py-4">Category</th>
                       <th className="px-6 py-4">Duration</th>
                       <th className="px-6 py-4">Difficulty</th>
                       <th className="px-6 py-4">Itinerary</th>
@@ -583,7 +587,7 @@ export default function AdminPage() {
                   <tbody className="divide-y divide-[#EAE3D2]/60">
                     {filteredTreks.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-6 py-12 text-center text-[#2C4A3B]/60">
+                        <td colSpan={8} className="px-6 py-12 text-center text-[#2C4A3B]/60">
                           No treks found. Click &ldquo;Add New Trek&rdquo; above to create your first expedition.
                         </td>
                       </tr>
@@ -593,6 +597,11 @@ export default function AdminPage() {
                           <td className="px-6 py-4">
                             <div className="font-semibold text-[#2C4A3B]">{trek.name}</div>
                             <div className="text-xs text-[#2C4A3B]/60">{trek.location}</div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className="px-2.5 py-1 rounded-sm text-xs font-semibold bg-[#3B6E54]/10 text-[#3B6E54]">
+                              {trek.category || 'Trek'}
+                            </span>
                           </td>
                           <td className="px-6 py-4">{trek.durationLabel}</td>
                           <td className="px-6 py-4">
@@ -692,6 +701,20 @@ export default function AdminPage() {
                   onChange={(e) => setEditingTrek({ ...editingTrek, name: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-lg border border-[#EAE3D2] text-sm"
                 />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold uppercase tracking-wider mb-2">
+                  Category *
+                </label>
+                <select
+                  value={editingTrek.category || 'Trek'}
+                  onChange={(e) => setEditingTrek({ ...editingTrek, category: e.target.value })}
+                  className="w-full px-4 py-2.5 rounded-lg border border-[#EAE3D2] text-sm"
+                >
+                  <option value="Trek">Trek</option>
+                  <option value="Tour">Tour</option>
+                  <option value="Expedition">Expedition</option>
+                </select>
               </div>
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider mb-2">
