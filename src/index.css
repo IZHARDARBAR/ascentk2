@@ -32,6 +32,16 @@
   border-radius: 4px;
 }
 
+/* Smooth anti-flash when foreign language cookie is active */
+html.gt-loading body {
+  opacity: 0;
+}
+
+body {
+  top: 0px !important;
+  transition: opacity 0.2s ease;
+}
+
 /* Hide Google Translate default top banner, tooltips & highlight boxes */
 .goog-te-banner-frame.skiptranslate,
 .goog-te-gadget-icon,
@@ -39,10 +49,6 @@
 .goog-te-balloon-frame,
 iframe.skiptranslate {
   display: none !important;
-}
-
-body {
-  top: 0px !important;
 }
 
 font {
