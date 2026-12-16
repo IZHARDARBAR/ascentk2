@@ -13,13 +13,16 @@ export default function KarakoramWeatherWidget() {
   const [weatherList, setWeatherList] = useState([]);
 
   useEffect(() => {
+    const controller = new AbortController();
     let active = true;
+
     async function fetchWeather() {
       try {
         const results = await Promise.all(
           LOCATIONS.map(async (loc) => {
             const res = await fetch(
-              `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current_weather=true`
+              `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current_weather=true`,
+              { signal: controller.signal }
             );
             const data = await res.json();
             return {
@@ -30,7 +33,8 @@ export default function KarakoramWeatherWidget() {
           })
         );
         if (active) setWeatherList(results);
-      } catch {
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
         if (active) {
           setWeatherList([
             { name: 'Skardu Base', elev: '2,228m', temp: 18, wind: 11 },
@@ -40,9 +44,11 @@ export default function KarakoramWeatherWidget() {
         }
       }
     }
+
     fetchWeather();
     return () => {
       active = false;
+      controller.abort();
     };
   }, []);
 

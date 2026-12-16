@@ -18,6 +18,33 @@ function getInitialLanguage() {
   return match && match[1] ? match[1] : 'en';
 }
 
+function clearAllGoogTransCookies() {
+  const host = window.location.hostname;
+  const parts = host.split('.');
+  const domains = ['', host, `.${host}`];
+  if (parts.length >= 2) {
+    const rootDomain = parts.slice(-2).join('.');
+    domains.push(rootDomain, `.${rootDomain}`);
+  }
+  domains.forEach((d) => {
+    const domainAttr = d ? `; domain=${d}` : '';
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/${domainAttr}`;
+  });
+}
+
+function setGoogTransCookie(langCode) {
+  clearAllGoogTransCookies();
+  if (langCode === 'en') return;
+
+  const host = window.location.hostname;
+  const parts = host.split('.');
+  document.cookie = `googtrans=/en/${langCode}; path=/`;
+  if (parts.length >= 2) {
+    const rootDomain = parts.slice(-2).join('.');
+    document.cookie = `googtrans=/en/${langCode}; path=/; domain=.${rootDomain}`;
+  }
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -68,14 +95,20 @@ export default function Navbar() {
   const handleLanguageChange = (langCode) => {
     setLangOpen(false);
     setCurrentLang(langCode);
+    setGoogTransCookie(langCode);
+
+    const combo = document.querySelector('.goog-te-combo');
     if (langCode === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname};`;
-    } else {
-      document.cookie = `googtrans=/en/${langCode}; path=/;`;
-      document.cookie = `googtrans=/en/${langCode}; path=/; domain=${window.location.hostname};`;
+      window.location.reload();
+      return;
     }
-    window.location.reload();
+
+    if (combo) {
+      combo.value = langCode;
+      combo.dispatchEvent(new Event('change'));
+    } else {
+      window.location.reload();
+    }
   };
 
   const handleExpeditionsClick = (e) => {
@@ -269,7 +302,7 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Right: 6-Language Switcher + Currency + Plan Your Trek CTA */}
+          {/* Right: Language + Currency + Plan Your Trek CTA */}
           <div className={`flex items-center gap-2 shrink-0 ${scrolled || !isHeroDarkPage ? '' : 'py-4'}`}>
             {/* Language Switcher */}
             <div ref={langRef} className="relative hidden sm:block notranslate">
@@ -450,7 +483,6 @@ export default function Navbar() {
                   </Link>
                 </div>
 
-                {/* Mobile 6-Language Switcher */}
                 <div className="mt-5 bg-white/10 px-4 py-3 rounded-lg notranslate space-y-2">
                   <span className="block text-xs uppercase tracking-wider text-white/80">
                     Language
@@ -472,7 +504,6 @@ export default function Navbar() {
                   </div>
                 </div>
 
-                {/* Mobile Currency Switcher */}
                 <div className="mt-3 flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-lg notranslate">
                   <span className="text-xs uppercase tracking-wider text-white/80">Currency</span>
                   <div className="flex gap-1.5">
